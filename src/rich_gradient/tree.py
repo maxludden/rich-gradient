@@ -10,12 +10,8 @@ from rich.console import Console, RenderableType
 from rich.style import StyleType
 from rich.tree import Tree as RichTree
 
-from rich_gradient.gradient import (
-    ColorType,
-    Gradient,
-    HighlightRegexType,
-    HighlightWordsType,
-)
+from rich_gradient._highlight import HighlightRegexType, HighlightWordsType
+from rich_gradient.gradient import ColorType, Gradient
 
 
 class Tree(Gradient):

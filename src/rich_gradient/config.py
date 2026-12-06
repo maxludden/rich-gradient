@@ -187,7 +187,7 @@ class RichGradientConfig:
         colors: Mapping of color name to color value.
     """
 
-    DEFAULT_CONFIG: ClassVar[dict] = {
+    DEFAULT_CONFIG: ClassVar[dict[str, Any]] = {
         "rich-gradient-home-dir": str(Path.home() / ".rich-gradient"),
         "animate": True,
         "colors": Colors().as_dict(),
@@ -195,7 +195,7 @@ class RichGradientConfig:
 
     home_dir: Path
     animate: bool
-    colors: dict
+    colors: dict[str, str]
 
     @property
     def spectrum_colors(self) -> list[str]:

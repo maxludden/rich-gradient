@@ -17,7 +17,8 @@ from rich.console import Console, Group
 from rich.style import Style, StyleType
 from rich.text import Text as RichText
 
-from rich_gradient.gradient import ColorType, HighlightRegexType, HighlightWordsType
+from rich_gradient._highlight import HighlightRegexType, HighlightWordsType
+from rich_gradient.gradient import ColorType
 from rich_gradient.panel import Panel
 
 __all__ = ["Inspect", "inspect"]

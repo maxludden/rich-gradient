@@ -41,7 +41,6 @@ from rich.table import Table as RichTable
 from rich.text import Text
 
 from rich_gradient._color_ext import ensure_installed, get_css_map, parse_color
-from rich_gradient._logger import logger
 from rich_gradient.config import config
 from rich_gradient.theme import GRADIENT_TERMINAL_THEME, GradientTheme
 

@@ -224,9 +224,9 @@ class Gradient(JupyterMixin):
         # Parse and store color stops
         foreground_colors: list[ColorType] = list(colors or [])
         background_colors: list[ColorType] = list(bg_colors or [])
-        self.colors = foreground_colors  # type: ignore[assignment]
+        self.colors = foreground_colors
         # Help type-checkers understand the setter accepts ColorType values
-        self.bg_colors = cast(list[ColorType] | None, background_colors)  # type: ignore[assignment]
+        self.bg_colors = cast(list[ColorType] | None, background_colors)
         self._active_stops = self._initialize_color_stops()
         self._highlight_rules: list[_HighlightRule] = []
         self._highlight_map_cache: dict[str, list[Style | None]] = {}
@@ -871,7 +871,7 @@ class Gradient(JupyterMixin):
             Returns:
                 Linear-light value, 0-1.
             """
-            return (c / 255.0) ** self._GAMMA_CORRECTION
+            return float((c / 255.0) ** self._GAMMA_CORRECTION)
 
         def to_srgb(x: float) -> float:
             """Convert a linear-light value back to an sRGB channel.
@@ -882,7 +882,7 @@ class Gradient(JupyterMixin):
             Returns:
                 Channel value, 0-255.
             """
-            return (x ** (1.0 / self._GAMMA_CORRECTION)) * 255.0
+            return float((x ** (1.0 / self._GAMMA_CORRECTION)) * 255.0)
 
         lr0, lg0, lb0 = to_linear(r0), to_linear(g0), to_linear(b0)
         lr1, lg1, lb1 = to_linear(r1), to_linear(g1), to_linear(b1)
@@ -1157,7 +1157,9 @@ class Gradient(JupyterMixin):
             else original + Style(color=color)
         )
 
-    def _interpolated_color(self, frac: float, stops: list, _count: int | None = None):
+    def _interpolated_color(
+        self, frac: float, stops: list[ColorTriplet], _count: int | None = None
+    ) -> tuple[float, float, float]:
         """Return the interpolated color at a fraction (for tests).
 
         Args:

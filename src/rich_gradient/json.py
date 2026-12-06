@@ -10,12 +10,8 @@ from rich.align import AlignMethod, VerticalAlignMethod
 from rich.console import Console, ConsoleRenderable
 from rich.json import JSON as RichJSON
 
-from rich_gradient.gradient import (
-    ColorType,
-    Gradient,
-    HighlightRegexType,
-    HighlightWordsType,
-)
+from rich_gradient._highlight import HighlightRegexType, HighlightWordsType
+from rich_gradient.gradient import ColorType, Gradient
 
 
 class JSON(Gradient):

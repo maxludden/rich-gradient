@@ -349,7 +349,7 @@ class Text(RichText):
             Returns:
                 Linear-light value, 0-1.
             """
-            return (v / 255.0) ** GAMMA
+            return float((v / 255.0) ** GAMMA)
 
         def to_srgb(x: float) -> int:
             """Convert a linear-light value back to an sRGB channel.

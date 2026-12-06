@@ -151,7 +151,7 @@ class GradientRamp:
             Returns:
                 Linear-light value, 0-1.
             """
-            return (channel / 255.0) ** self.gamma
+            return float((channel / 255.0) ** self.gamma)
 
         def to_srgb(channel: float) -> float:
             """Convert a linear-light value back to an sRGB channel.
@@ -162,7 +162,7 @@ class GradientRamp:
             Returns:
                 Channel value, 0-255.
             """
-            return (channel ** (1.0 / self.gamma)) * 255.0
+            return float((channel ** (1.0 / self.gamma)) * 255.0)
 
         linear_red: float = (
             to_linear(red0) + (to_linear(red1) - to_linear(red0)) * ratio
