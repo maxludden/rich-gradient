@@ -1,8 +1,9 @@
 from pathlib import Path
 
 from rich.console import Console
-from rich_gradient import Markdown
 from rich.panel import Panel
+
+from rich_gradient import Markdown
 from rich_gradient.theme import GRADIENT_TERMINAL_THEME
 
 OUTPUT_PATH: Path = Path(__file__).parents[1] / "docs" / "img" / "gradient_markdown.svg"

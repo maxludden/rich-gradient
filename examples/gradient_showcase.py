@@ -28,11 +28,11 @@ def render_panel_example() -> None:
 """.strip()
     )
     gradient_panel = Panel(
-            markdown,
-            colors=["#38bdf8", "#a855f7", "#f97316"],
-            bg_colors=['#000000'],
-            justify="center",
-            highlight_words={"Gradient Panels": "#ffffff"},
+        markdown,
+        colors=["#38bdf8", "#a855f7", "#f97316"],
+        bg_colors=["#000000"],
+        justify="center",
+        highlight_words={"Gradient Panels": "#ffffff"},
     )
     console.print(gradient_panel, justify="center")
     console.save_svg(

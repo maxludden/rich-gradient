@@ -12,8 +12,7 @@ from rich.text import Text as RichText
 from rich.text import TextType
 
 from rich_gradient.animated_gradient import AnimatedGradient
-from rich_gradient.gradient import (ColorType, HighlightRegexType,
-                                    HighlightWordsType)
+from rich_gradient.gradient import ColorType, HighlightRegexType, HighlightWordsType
 from rich_gradient.text import Text as GradientText
 
 TextSource: TypeAlias = TextType

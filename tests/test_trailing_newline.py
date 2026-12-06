@@ -21,7 +21,9 @@ def test_trailing_newline_default() -> None:
 
 
 def test_trailing_newline_disabled() -> None:
-    assert not _printed(Gradient("hi", colors=COLORS, trailing_newline=False)).endswith("\n")
+    assert not _printed(Gradient("hi", colors=COLORS, trailing_newline=False)).endswith(
+        "\n"
+    )
 
 
 def test_wrapper_attribute_disables_newline() -> None:

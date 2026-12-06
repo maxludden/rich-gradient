@@ -15,12 +15,10 @@ from typing import Any, TypeAlias
 from rich.style import Style, StyleType
 
 HighlightWordsType: TypeAlias = (
-    Mapping[str, StyleType]
-    | Sequence[tuple[str | Sequence[str], StyleType, bool]]
+    Mapping[str, StyleType] | Sequence[tuple[str | Sequence[str], StyleType, bool]]
 )
 HighlightRegexType: TypeAlias = (
-    Mapping[str, StyleType]
-    | Sequence[tuple[str, StyleType, int]]
+    Mapping[str, StyleType] | Sequence[tuple[str, StyleType, int]]
 )
 
 

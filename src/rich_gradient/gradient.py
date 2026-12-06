@@ -21,8 +21,14 @@ from rich.align import Align, AlignMethod, VerticalAlignMethod
 from rich.cells import get_character_cell_size
 from rich.color import Color, ColorParseError
 from rich.color_triplet import ColorTriplet
-from rich.console import (Console, ConsoleOptions, ConsoleRenderable, Group,
-                          RenderableType, RenderResult)
+from rich.console import (
+    Console,
+    ConsoleOptions,
+    ConsoleRenderable,
+    Group,
+    RenderableType,
+    RenderResult,
+)
 from rich.jupyter import JupyterMixin
 from rich.measure import Measurement
 from rich.panel import Panel
@@ -32,8 +38,12 @@ from rich.text import Text as RichText
 
 from rich_gradient._color_ext import parse_color
 from rich_gradient._gradient_ramp import GradientRamp
-from rich_gradient._highlight import (HighlightRegex, HighlightRegexType,
-                                      HighlightWords, HighlightWordsType)
+from rich_gradient._highlight import (
+    HighlightRegex,
+    HighlightRegexType,
+    HighlightWords,
+    HighlightWordsType,
+)
 from rich_gradient.spectrum import Spectrum, validate_hues
 
 ColorType: TypeAlias = str | Color | ColorTriplet | tuple[int, int, int]
@@ -162,10 +172,14 @@ class Gradient(JupyterMixin):
         justify: AlignMethod = "left",
         vertical_justify: VerticalAlignMethod = "middle",
         repeat_scale: float | None = None,
-        highlight_words: HighlightWordsType | HighlightWords | \
-            Sequence[HighlightWords] | None = None,
-        highlight_regex: HighlightRegexType | HighlightRegex | \
-            Sequence[HighlightRegex] | None = None,
+        highlight_words: HighlightWordsType
+        | HighlightWords
+        | Sequence[HighlightWords]
+        | None = None,
+        highlight_regex: HighlightRegexType
+        | HighlightRegex
+        | Sequence[HighlightRegex]
+        | None = None,
         animate: bool = False,
         trailing_newline: bool = True,
         animated: bool | None = None,
@@ -295,9 +309,7 @@ class Gradient(JupyterMixin):
         return self._renderables
 
     @renderables.setter
-    def renderables(
-        self, value: RenderableType | Iterable[RenderableType]
-    ) -> None:
+    def renderables(self, value: RenderableType | Iterable[RenderableType]) -> None:
         """Set and normalize the list of renderables.
 
         Args:
@@ -334,7 +346,9 @@ class Gradient(JupyterMixin):
             if isinstance(item, str):
                 normalized.append(cast(ConsoleRenderable, RichText.from_markup(item)))
             else:
-                normalized.append(cast(ConsoleRenderable, item))  # RichCast renders via Group
+                normalized.append(
+                    cast(ConsoleRenderable, item)
+                )  # RichCast renders via Group
         self._renderables = normalized
 
     @property
@@ -786,7 +800,9 @@ class Gradient(JupyterMixin):
             return foreground, background, float(self.repeat_scale)
 
         background_varies = len(set(background)) > 1
-        needs_mirror = len(foreground) > 2 or (background_varies and len(background) > 2)
+        needs_mirror = len(foreground) > 2 or (
+            background_varies and len(background) > 2
+        )
         if not needs_mirror:
             return foreground, background, 1.0
         if len(foreground) == 2:
@@ -1141,9 +1157,7 @@ class Gradient(JupyterMixin):
             else original + Style(color=color)
         )
 
-    def _interpolated_color(
-        self, frac: float, stops: list, _count: int | None = None
-    ):
+    def _interpolated_color(self, frac: float, stops: list, _count: int | None = None):
         """Return the interpolated color at a fraction (for tests).
 
         Args:

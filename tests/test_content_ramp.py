@@ -38,7 +38,10 @@ def _is_bluish(rgb: tuple[int, int, int] | None) -> bool:
 def test_non_expanding_gradient_reaches_last_color(justify: str) -> None:
     """A short line runs from the first color to the last whatever its alignment."""
     gradient = Gradient(
-        RichText("hello world"), colors=["#ff0000", "#0000ff"], expand=False, justify=justify  # type: ignore[arg-type]
+        RichText("hello world"),
+        colors=["#ff0000", "#0000ff"],
+        expand=False,
+        justify=justify,  # type: ignore[arg-type]
     )
     colors = _glyph_colors(gradient)
     assert _is_reddish(colors[0])
@@ -65,7 +68,9 @@ def test_non_expanding_panel_border_spans_full_ramp() -> None:
 
 def test_centered_block_stays_centered() -> None:
     """Changing the ramp span does not move a centered block."""
-    console = Console(width=40, record=True, force_terminal=True, color_system="truecolor")
+    console = Console(
+        width=40, record=True, force_terminal=True, color_system="truecolor"
+    )
     console.print(Gradient(RichText("abcd"), expand=False, justify="center"))
     line = console.export_text().splitlines()[0]
     assert line.index("abcd") == 18

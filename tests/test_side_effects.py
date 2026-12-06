@@ -97,9 +97,9 @@ class TestGetLoggerHandlerSafety:
             assert "app message" not in content  # filtered out of our sink
 
             # Library-origin records do reach the trace file.
-            logger.patch(
-                lambda r: cast(Any, r).update(name="rich_gradient.test")
-            ).info("library message")
+            logger.patch(lambda r: cast(Any, r).update(name="rich_gradient.test")).info(
+                "library message"
+            )
             assert "library message" in trace.read_text()
         finally:
             get_logger(enabled=False)

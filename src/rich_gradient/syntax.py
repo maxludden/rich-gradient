@@ -6,16 +6,20 @@ from collections.abc import Sequence
 from typing import Optional
 
 from pygments.lexer import Lexer
+from pygments.token import Token
 from rich.align import AlignMethod, VerticalAlignMethod
 from rich.color import Color
 from rich.console import Console
 from rich.padding import PaddingDimensions
 from rich.style import Style
 from rich.syntax import Syntax as RichSyntax
-from pygments.token import Token
 
-from rich_gradient.gradient import (ColorType, Gradient, HighlightRegexType,
-                                    HighlightWordsType)
+from rich_gradient.gradient import (
+    ColorType,
+    Gradient,
+    HighlightRegexType,
+    HighlightWordsType,
+)
 
 
 class Syntax(Gradient):
@@ -182,7 +186,11 @@ class Syntax(Gradient):
             ``keep_token_colors`` is on); otherwise the merged style.
         """
         color = original.color
-        if self._base_color is not None and color is not None and color != self._base_color:
+        if (
+            self._base_color is not None
+            and color is not None
+            and color != self._base_color
+        ):
             return original
         return super()._merge_styles(original, gradient_style)
 

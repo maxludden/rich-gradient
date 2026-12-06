@@ -30,13 +30,15 @@ from rich_gradient import (
 from rich_gradient.theme import GRADIENT_TERMINAL_THEME
 
 COLORS = ["#38bdf8", "#a855f7", "#f97316"]
-OUTPUT_PATH = Path(__file__).resolve().parents[1] / "docs" / "img" / "renderables-that-work.svg"
+OUTPUT_PATH = (
+    Path(__file__).resolve().parents[1] / "docs" / "img" / "renderables-that-work.svg"
+)
 
-CODE = '''\
+CODE = """\
 from rich_gradient import Text
 
 print(Text("Hello, gradient!", colors=["#38bdf8", "#f97316"]))
-'''
+"""
 
 
 def text_example() -> RenderableType:

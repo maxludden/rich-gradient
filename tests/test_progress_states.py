@@ -31,11 +31,16 @@ def _console(width: int = 40, color_system: str | None = "truecolor") -> Console
         The console.
     """
     return Console(
-        width=width, color_system=color_system, file=io.StringIO(), force_terminal=True  # type: ignore[arg-type]
+        width=width,
+        color_system=color_system,
+        file=io.StringIO(),
+        force_terminal=True,  # type: ignore[arg-type]
     )
 
 
-def _cells(renderable: object, console: Console | None = None) -> list[tuple[str, Style]]:
+def _cells(
+    renderable: object, console: Console | None = None
+) -> list[tuple[str, Style]]:
     """Render to one ``(char, style)`` pair per cell, dropping newlines.
 
     Args:
@@ -68,13 +73,17 @@ def _hexes(cells: list[tuple[str, Style]]) -> set[str]:
 
 def test_in_progress_uses_colors() -> None:
     """A running bar paints its filled cells with ``colors``."""
-    cells = _cells(ProgressBar(total=10, completed=5, width=10, colors=RED, finished_colors=GREEN))
+    cells = _cells(
+        ProgressBar(total=10, completed=5, width=10, colors=RED, finished_colors=GREEN)
+    )
     assert _hexes(cells[:5]) == {"#ff0000"}
 
 
 def test_finished_uses_finished_colors() -> None:
     """A complete bar switches to ``finished_colors``."""
-    cells = _cells(ProgressBar(total=10, completed=10, width=10, colors=RED, finished_colors=GREEN))
+    cells = _cells(
+        ProgressBar(total=10, completed=10, width=10, colors=RED, finished_colors=GREEN)
+    )
     assert _hexes(cells) == {"#00ff00"}
 
 
@@ -87,7 +96,13 @@ def test_finished_falls_back_to_colors() -> None:
 def test_pulse_uses_pulse_colors_and_keeps_rich_characters() -> None:
     """The pulse keeps Rich's wave characters but takes its color from ``pulse_colors``."""
     ours = _cells(
-        ProgressBar(total=None, width=20, animation_time=0.0, colors=RED, pulse_colors=BLUE_TO_YELLOW)
+        ProgressBar(
+            total=None,
+            width=20,
+            animation_time=0.0,
+            colors=RED,
+            pulse_colors=BLUE_TO_YELLOW,
+        )
     )
     rich = _cells(RichProgressBar(total=None, width=20, animation_time=0.0))
     assert [c for c, _ in ours] == [c for c, _ in rich]
@@ -100,27 +115,48 @@ def test_pulse_brightest_cell_is_the_gradient_color() -> None:
     # With animation_time=0 the wave peaks halfway through each pulse period.
     from rich.progress_bar import PULSE_SIZE
 
-    cells = _cells(ProgressBar(total=None, width=PULSE_SIZE, animation_time=0.0, pulse_colors=RED))
+    cells = _cells(
+        ProgressBar(total=None, width=PULSE_SIZE, animation_time=0.0, pulse_colors=RED)
+    )
     assert cells[PULSE_SIZE // 2][1].color == Color.from_rgb(255, 0, 0)
 
 
 def test_pulse_flag_pulses_even_with_total() -> None:
     """``pulse=True`` draws the gradient pulse even when a total is set."""
-    cells = _cells(ProgressBar(total=10, completed=5, width=20, pulse=True, animation_time=0.0, pulse_colors=GREEN))
+    cells = _cells(
+        ProgressBar(
+            total=10,
+            completed=5,
+            width=20,
+            pulse=True,
+            animation_time=0.0,
+            pulse_colors=GREEN,
+        )
+    )
     assert len(_hexes(cells)) > 5  # a fading wave, not a two-tone bar
 
 
 def test_pulse_moves_with_animation_time() -> None:
     """Advancing ``animation_time`` shifts the wave."""
-    first = _cells(ProgressBar(total=None, width=20, animation_time=0.0, pulse_colors=BLUE_TO_YELLOW))
-    later = _cells(ProgressBar(total=None, width=20, animation_time=0.5, pulse_colors=BLUE_TO_YELLOW))
+    first = _cells(
+        ProgressBar(
+            total=None, width=20, animation_time=0.0, pulse_colors=BLUE_TO_YELLOW
+        )
+    )
+    later = _cells(
+        ProgressBar(
+            total=None, width=20, animation_time=0.5, pulse_colors=BLUE_TO_YELLOW
+        )
+    )
     assert first != later
 
 
 def test_pulse_without_color_blending_matches_rich() -> None:
     """On terminals that can't blend colors, the pulse is Rich's own."""
     console = _console(color_system=None)
-    ours = _cells(ProgressBar(total=None, width=10, animation_time=0.0, pulse_colors=RED), console)
+    ours = _cells(
+        ProgressBar(total=None, width=10, animation_time=0.0, pulse_colors=RED), console
+    )
     rich = _cells(RichProgressBar(total=None, width=10, animation_time=0.0), console)
     assert ours == rich
 
@@ -140,9 +176,15 @@ def test_colors_set_after_construction_are_used() -> None:
 
 def test_rainbow_ignores_colors_but_not_finished_colors() -> None:
     """``rainbow`` overrides ``colors``; per-state colors still apply."""
-    running = _cells(ProgressBar(total=10, completed=9, width=20, rainbow=True, colors=RED))
+    running = _cells(
+        ProgressBar(total=10, completed=9, width=20, rainbow=True, colors=RED)
+    )
     assert len(_hexes(running)) > 3
-    done = _cells(ProgressBar(total=10, completed=10, width=10, rainbow=True, finished_colors=GREEN))
+    done = _cells(
+        ProgressBar(
+            total=10, completed=10, width=10, rainbow=True, finished_colors=GREEN
+        )
+    )
     assert _hexes(done) == {"#00ff00"}
 
 
@@ -155,8 +197,12 @@ def test_invalid_hues_raises() -> None:
 def test_gradient_bar_column_renders_each_state() -> None:
     """The column draws running, finished, and not-started tasks with their gradients."""
     console = _console(width=60)
-    column = GradientBarColumn(bar_width=20, colors=RED, finished_colors=GREEN, pulse_colors=BLUE_TO_YELLOW)
-    progress = Progress(TextColumn("{task.description}"), column, console=console, auto_refresh=False)
+    column = GradientBarColumn(
+        bar_width=20, colors=RED, finished_colors=GREEN, pulse_colors=BLUE_TO_YELLOW
+    )
+    progress = Progress(
+        TextColumn("{task.description}"), column, console=console, auto_refresh=False
+    )
     running = progress.add_task("run", total=10, completed=5)
     done = progress.add_task("done", total=10, completed=10)
     waiting = progress.add_task("wait", total=None, start=False)
@@ -181,8 +227,12 @@ def test_gradient_bar_column_palette_is_stable() -> None:
 
 def test_gradient_bar_column_in_live_progress_output() -> None:
     """A Progress display with the column renders without errors."""
-    console = Console(width=60, file=io.StringIO(), record=True, color_system="truecolor")
-    with Progress(GradientBarColumn(bar_width=10), console=console, auto_refresh=False) as progress:
+    console = Console(
+        width=60, file=io.StringIO(), record=True, color_system="truecolor"
+    )
+    with Progress(
+        GradientBarColumn(bar_width=10), console=console, auto_refresh=False
+    ) as progress:
         task = progress.add_task("x", total=4)
         progress.update(task, advance=2)
         progress.refresh()

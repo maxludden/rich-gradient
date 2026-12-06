@@ -99,7 +99,9 @@ def _segment_colors(renderable: object, width: int = 40) -> set[str]:
 
     from rich.console import Console
 
-    console = Console(width=width, force_terminal=True, color_system="truecolor", file=io.StringIO())
+    console = Console(
+        width=width, force_terminal=True, color_system="truecolor", file=io.StringIO()
+    )
     return {
         seg.style.color.name
         for seg in console.render(renderable)

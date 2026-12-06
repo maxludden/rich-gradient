@@ -13,8 +13,12 @@ from rich.style import Style, StyleType
 from rich.text import Text as RichText
 
 from rich_gradient._logger import logger
-from rich_gradient.gradient import (ColorType, Gradient, HighlightRegexType,
-                                    HighlightWordsType)
+from rich_gradient.gradient import (
+    ColorType,
+    Gradient,
+    HighlightRegexType,
+    HighlightWordsType,
+)
 from rich_gradient.text import Text, TextType
 from rich_gradient.theme import GRADIENT_TERMINAL_THEME
 
@@ -113,9 +117,7 @@ class _ExpandingRichPanel(RichPanel):
             return Measurement(options.max_width, options.max_width)
         return super().__rich_measure__(console, options)
 
-    def natural_measure(
-        self, console: Console, options: ConsoleOptions
-    ) -> Measurement:
+    def natural_measure(self, console: Console, options: ConsoleOptions) -> Measurement:
         """Return Rich's own panel measurement (content width plus chrome).
 
         Args:

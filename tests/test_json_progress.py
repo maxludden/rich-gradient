@@ -28,7 +28,13 @@ def _chars(renderable: object, width: int = 40) -> list[tuple[str, object]]:
 
 
 def test_json_applies_gradient_colors() -> None:
-    chars = [(c, s) for c, s in _chars(JSON('{"a": [1, 2]}', highlight=False, indent=None, colors=COLORS), 14) if c.strip()]
+    chars = [
+        (c, s)
+        for c, s in _chars(
+            JSON('{"a": [1, 2]}', highlight=False, indent=None, colors=COLORS), 14
+        )
+        if c.strip()
+    ]
     first, last = chars[0][1].color.triplet, chars[-1][1].color.triplet
     assert first.red > first.blue
     assert last.blue > first.blue and last.red < first.red
@@ -44,7 +50,9 @@ def test_json_from_data_matches_string() -> None:
 
 
 def test_json_from_data_accepts_rich_option_names() -> None:
-    renderable = JSON.from_data({"b": 1, "a": 2}, skip_keys=True, sort_keys=True, colors=COLORS)
+    renderable = JSON.from_data(
+        {"b": 1, "a": 2}, skip_keys=True, sort_keys=True, colors=COLORS
+    )
     console = Console(width=30, record=True)
     console.print(renderable)
     text = console.export_text()
@@ -68,8 +76,12 @@ def test_progress_bar_complete_and_empty() -> None:
 
 def test_progress_bar_same_fill_and_track_color_still_gets_gradient() -> None:
     bar = ProgressBar(
-        total=10, completed=5, width=10, colors=COLORS,
-        style="white", complete_style="white",
+        total=10,
+        completed=5,
+        width=10,
+        colors=COLORS,
+        style="white",
+        complete_style="white",
     )
     chars = _chars(bar)
     assert len({s.color for _, s in chars[:5]}) > 1
@@ -78,7 +90,10 @@ def test_progress_bar_same_fill_and_track_color_still_gets_gradient() -> None:
 
 def test_progress_bar_keeps_fill_attributes() -> None:
     bar = ProgressBar(
-        total=10, completed=10, width=10, colors=COLORS,
+        total=10,
+        completed=10,
+        width=10,
+        colors=COLORS,
         finished_style="bold on blue",
     )
     for _, style in _chars(bar):

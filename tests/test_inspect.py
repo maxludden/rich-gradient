@@ -35,7 +35,9 @@ def _console(width: int = 70) -> Console:
     Returns:
         The console.
     """
-    return Console(width=width, color_system="truecolor", record=True, file=io.StringIO())
+    return Console(
+        width=width, color_system="truecolor", record=True, file=io.StringIO()
+    )
 
 
 def _segments(renderable: object) -> list[Segment]:
@@ -81,21 +83,33 @@ def test_frame_takes_the_gradient() -> None:
 def test_title_is_plain_and_gradient_colored() -> None:
     """The title has no repr highlighting; it takes the gradient in bold."""
     segs = _segments(Inspect(Point(), colors=["#ff0000", "#0000ff"]))
-    title = [s for s in segs if s.style and s.style.bold and s.text in "<class'__main__.Point>tests_inspect"]
+    title = [
+        s
+        for s in segs
+        if s.style and s.style.bold and s.text in "<class'__main__.Point>tests_inspect"
+    ]
     assert title
     assert len({s.style.color.get_truecolor().hex for s in title if s.style.color}) > 3
 
 
 def test_value_colors_are_kept_by_default() -> None:
     """Attribute names keep Rich's yellow, so the output stays readable."""
-    yellow = [s.text for s in _segments(Inspect(Point())) if s.style and s.style.color and s.style.color.name == "yellow"]
+    yellow = [
+        s.text
+        for s in _segments(Inspect(Point()))
+        if s.style and s.style.color and s.style.color.name == "yellow"
+    ]
     assert {"x", "y"} <= set("".join(yellow))
 
 
 def test_keep_value_colors_false_recolors_everything() -> None:
     """With ``keep_value_colors=False`` no Rich colors remain."""
-    segs = _segments(Inspect(Point(), colors=["#ff0000", "#0000ff"], keep_value_colors=False))
-    assert not [s for s in segs if s.style and s.style.color and s.style.color.name == "yellow"]
+    segs = _segments(
+        Inspect(Point(), colors=["#ff0000", "#0000ff"], keep_value_colors=False)
+    )
+    assert not [
+        s for s in segs if s.style and s.style.color and s.style.color.name == "yellow"
+    ]
 
 
 def test_options_are_forwarded() -> None:
