@@ -56,6 +56,7 @@ path = "src/rich_gradient/__init__.py"
 
 [tool.mypy]
 files = ["src"]
+strict = true
 ignore_missing_imports = true
 
 [tool.ruff]
