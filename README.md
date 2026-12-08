@@ -203,7 +203,7 @@ console.print(
         "This a gradient with two colors.",
         colors=["#f00", "orange"],
     ),
-    justify="center"
+    justify="center",
 )
 ```
 
@@ -262,7 +262,7 @@ console.print(
         rainbow=True,
         style="underline",
     ),
-    justify="center"
+    justify="center",
 )
 console.line()
 console.print(
@@ -270,7 +270,7 @@ console.print(
         "This is a bold italic gradient.",
         style="bold italic",
     ),
-    justify="center"
+    justify="center",
 )
 console.line()
 ```

@@ -11,7 +11,11 @@ from rich.console import Console
 from rich_gradient import ProgressBar
 
 console = Console()
-console.print(ProgressBar(total=100, completed=60, width=40, colors=["#38bdf8", "#a855f7", "#f97316"]))
+console.print(
+    ProgressBar(
+        total=100, completed=60, width=40, colors=["#38bdf8", "#a855f7", "#f97316"]
+    )
+)
 ```
 
 The gradient spans the whole bar width, so each position keeps its color and new colors are revealed as the bar fills. Call `update(completed, total=None)` to change progress.

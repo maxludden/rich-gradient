@@ -1,9 +1,10 @@
 """Enables rendering of gradients in Rich Panels."""
 
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping
 from re import escape
 from typing import cast
 
+from loguru import logger
 from rich.align import AlignMethod, VerticalAlignMethod
 from rich.box import ROUNDED, Box
 from rich.console import Console, ConsoleOptions, RenderableType, RenderResult
@@ -11,11 +12,11 @@ from rich.measure import Measurement
 from rich.panel import Panel as RichPanel
 from rich.style import Style, StyleType
 from rich.text import Text as RichText
+from rich.text import TextType
 
-from rich_gradient._logger import logger
-from rich_gradient.gradient import (ColorType, Gradient, HighlightRegexType,
-                                    HighlightWordsType)
-from rich_gradient.text import Text, TextType
+from rich_gradient._highlight import HighlightRegexType, HighlightWordsType
+from rich_gradient.gradient import ColorType, Gradient
+from rich_gradient.text import Text
 from rich_gradient.theme import GRADIENT_TERMINAL_THEME
 
 # Meta key that tags the border's style while a ``border_only`` panel renders,
@@ -113,9 +114,7 @@ class _ExpandingRichPanel(RichPanel):
             return Measurement(options.max_width, options.max_width)
         return super().__rich_measure__(console, options)
 
-    def natural_measure(
-        self, console: Console, options: ConsoleOptions
-    ) -> Measurement:
+    def natural_measure(self, console: Console, options: ConsoleOptions) -> Measurement:
         """Return Rich's own panel measurement (content width plus chrome).
 
         Args:
@@ -333,14 +332,11 @@ class Panel(Gradient):
         elif isinstance(highlight_regex, Mapping):
             # Convert mapping to a list of (pattern, style, priority) tuples
             highlight_list = [
-                (str(pattern), cast(StyleType, style), 0)
-                for pattern, style in highlight_regex.items()
+                (str(pattern), style, 0) for pattern, style in highlight_regex.items()
             ]
         else:
             # Assume it's already a sequence of tuples
-            highlight_list = list(
-                cast(Sequence[tuple[str, StyleType, int]], highlight_regex)
-            )
+            highlight_list = list(highlight_regex)
 
         if title:
             title_regex = self._get_title_regex(box)

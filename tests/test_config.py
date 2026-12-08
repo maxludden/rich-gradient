@@ -90,8 +90,16 @@ def test_env_overrides_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
 
 @pytest.mark.parametrize(
     ("value", "expected"),
-    [("1", True), ("true", True), ("YES", True), ("on", True),
-     ("0", False), ("false", False), ("No", False), ("off", False)],
+    [
+        ("1", True),
+        ("true", True),
+        ("YES", True),
+        ("on", True),
+        ("0", False),
+        ("false", False),
+        ("No", False),
+        ("off", False),
+    ],
 )
 def test_animate_env_values(
     value: str, expected: bool, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
@@ -123,7 +131,9 @@ def test_empty_animate_env_keeps_default(
 def test_home_dir_from_file_is_reported(tmp_path: Path) -> None:
     """A ``rich-gradient-home-dir`` set in the file is what ``home_dir`` returns."""
     other = tmp_path / "elsewhere"
-    cfg = RichGradientConfig.load(_write(tmp_path, {"rich-gradient-home-dir": str(other)}))
+    cfg = RichGradientConfig.load(
+        _write(tmp_path, {"rich-gradient-home-dir": str(other)})
+    )
     assert cfg.home_dir == other
 
 

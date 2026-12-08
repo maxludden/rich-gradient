@@ -122,7 +122,11 @@ console.print(Syntax("print('hello')", "python"))
 def json_example() -> JSON:
     """Build a gradient JSON example."""
     return JSON.from_data(
-        {"project": "rich-gradient", "renderables": ["JSON", "ProgressBar"], "stable": True},
+        {
+            "project": "rich-gradient",
+            "renderables": ["JSON", "ProgressBar"],
+            "stable": True,
+        },
         colors=["#38bdf8", "#a855f7", "#f97316"],
     )
 
@@ -137,7 +141,9 @@ def progress_bar_example() -> RichTable:
         )
     grid.add_row(
         "complete",
-        ProgressBar(total=100, completed=100, width=60, finished_colors=["#22c55e", "#a3e635"]),
+        ProgressBar(
+            total=100, completed=100, width=60, finished_colors=["#22c55e", "#a3e635"]
+        ),
     )
     # A fixed animation_time freezes the pulse so the screenshot is reproducible.
     grid.add_row(
@@ -155,7 +161,9 @@ def main() -> None:
     _save(pretty_example(), "renderables-pretty.svg")
     _save(syntax_example(), "renderables-syntax.svg")
     _save(json_example(), "renderables-json.svg")
-    _save(progress_bar_example(), "renderables-progress-bar.svg", color_system="truecolor")
+    _save(
+        progress_bar_example(), "renderables-progress-bar.svg", color_system="truecolor"
+    )
 
 
 if __name__ == "__main__":

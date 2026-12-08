@@ -6,6 +6,7 @@ from collections.abc import Mapping, Sequence
 from re import escape
 from typing import Any
 
+from loguru import logger
 from rich.align import AlignMethod, VerticalAlignMethod
 from rich.box import ROUNDED, Box
 from rich.console import Console, ConsoleOptions, RenderableType
@@ -13,14 +14,17 @@ from rich.measure import Measurement
 from rich.panel import Panel as RichPanel
 from rich.style import Style, StyleType
 from rich.text import Text as RichText
+from rich.text import TextType
 
-from rich_gradient._logger import logger
+from rich_gradient._highlight import HighlightRegexType, HighlightWordsType
 from rich_gradient.animated_gradient import AnimatedGradient
-from rich_gradient.gradient import (ColorType, HighlightRegexType,
-                                    HighlightWordsType)
-from rich_gradient.panel import (_ExpandingRichPanel, _merge_border_only,
-                                 _normalize_panel_renderable)
-from rich_gradient.text import Text, TextType
+from rich_gradient.gradient import ColorType
+from rich_gradient.panel import (
+    _ExpandingRichPanel,
+    _merge_border_only,
+    _normalize_panel_renderable,
+)
+from rich_gradient.text import Text
 
 __all__ = ["AnimatedPanel"]
 

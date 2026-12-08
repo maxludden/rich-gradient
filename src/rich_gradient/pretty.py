@@ -10,8 +10,8 @@ from rich.console import Console, JustifyMethod, OverflowMethod
 from rich.highlighter import Highlighter
 from rich.pretty import Pretty as RichPretty
 
-from rich_gradient.gradient import (ColorType, Gradient, HighlightRegexType,
-                                    HighlightWordsType)
+from rich_gradient._highlight import HighlightRegexType, HighlightWordsType
+from rich_gradient.gradient import ColorType, Gradient
 
 
 class Pretty(Gradient):

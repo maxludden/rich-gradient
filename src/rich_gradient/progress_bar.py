@@ -281,7 +281,9 @@ class ProgressBar:
             for _ in seg.text
         ]
 
-    def __rich_measure__(self, console: Console, options: ConsoleOptions) -> Measurement:
+    def __rich_measure__(
+        self, console: Console, options: ConsoleOptions
+    ) -> Measurement:
         """Delegate measurement to Rich's bar.
 
         Args:
@@ -331,7 +333,11 @@ class ProgressBar:
                 continue
             base = seg.style or Style()
             for ch in seg.text:
-                color = grad_colors[index] if index < min(filled, len(grad_colors)) else None
+                color = (
+                    grad_colors[index]
+                    if index < min(filled, len(grad_colors))
+                    else None
+                )
                 yield Segment(ch, base + Style(color=color) if color else base)
                 index += 1
 
@@ -361,7 +367,9 @@ class ProgressBar:
         char = "-" if ascii_only else "━"
         back_style = console.get_style(bar.style, default="black")
         back = (
-            back_style.color.get_truecolor() if back_style.color else ColorTriplet(0, 0, 0)
+            back_style.color.get_truecolor()
+            if back_style.color
+            else ColorTriplet(0, 0, 0)
         )
         fallback = console.get_style(bar.pulse_style, default="white").color
         grad_colors = self._gradient_colors(

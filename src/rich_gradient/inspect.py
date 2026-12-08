@@ -17,7 +17,8 @@ from rich.console import Console, Group
 from rich.style import Style, StyleType
 from rich.text import Text as RichText
 
-from rich_gradient.gradient import ColorType, HighlightRegexType, HighlightWordsType
+from rich_gradient._highlight import HighlightRegexType, HighlightWordsType
+from rich_gradient.gradient import ColorType
 from rich_gradient.panel import Panel
 
 __all__ = ["Inspect", "inspect"]
@@ -144,7 +145,9 @@ class Inspect(Panel):
         # Rich highlights the auto-generated title like a repr; use plain text so
         # the title takes the gradient like the rest of the frame.
         raw_title = inspector.title
-        plain_title = raw_title.plain if isinstance(raw_title, RichText) else str(raw_title)
+        plain_title = (
+            raw_title.plain if isinstance(raw_title, RichText) else str(raw_title)
+        )
         super().__init__(
             # ``_render`` is the content Rich's own ``Inspect.__rich__`` frames.
             Group(*inspector._render()),

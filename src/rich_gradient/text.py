@@ -18,9 +18,8 @@ from rich.control import strip_control_codes
 from rich.panel import Panel
 from rich.segment import Segment
 from rich.style import Style, StyleType
-from rich.text import Span
+from rich.text import Span, TextType
 from rich.text import Text as RichText
-from rich.text import TextType
 
 from rich_gradient._color_ext import parse_color
 from rich_gradient.spectrum import Spectrum, validate_hues
@@ -311,9 +310,7 @@ class Text(RichText):
                 raise ColorParseError(f"Unsupported background color: {c}") from exc
         return parsed_bg
 
-    def interpolate_colors(
-        self, colors: Sequence[Color] | None = None
-    ) -> list[Color]:
+    def interpolate_colors(self, colors: Sequence[Color] | None = None) -> list[Color]:
         """Interpolate colors across the text using gamma-correct blending.
 
         Args:
@@ -352,7 +349,7 @@ class Text(RichText):
             Returns:
                 Linear-light value, 0-1.
             """
-            return (v / 255.0) ** GAMMA
+            return float((v / 255.0) ** GAMMA)
 
         def to_srgb(x: float) -> int:
             """Convert a linear-light value back to an sRGB channel.
@@ -435,7 +432,9 @@ class Text(RichText):
         """A plain ``rich.text.Text`` copy of this text (same as ``as_rich()``)."""
         return self.as_rich()
 
-    def __rich_console__(self, console: Console, options: ConsoleOptions) -> Iterable[Segment]:
+    def __rich_console__(
+        self, console: Console, options: ConsoleOptions
+    ) -> Iterable[Segment]:
         """Render Text while suppressing any output for empty content.
 
         For empty plain text, yield no segments at all (no stray newlines).
@@ -668,7 +667,8 @@ is superfluous!\n\nThis gradient uses:
     def long_text_example() -> None:
         """Example 5: Long text with a smooth gradient."""
         long_text_colors = ["magenta", "cyan"]
-        long_text_str = "If you are picky about your colors, but prefer simpler gradients, Text will smoothly \
+        long_text_str = (
+            "If you are picky about your colors, but prefer simpler gradients, Text will smoothly \
 interpolate between two or more colors. This means you can specify a list of colors, or even just \
 two colors and Text will generate a smooth gradient between them.\n\nCillum proident deserunt \
 est exercitation laborum eu incididunt ex est in aute enim tempor magna. Do nisi sint anim. \
@@ -677,6 +677,7 @@ Consectetur adipisicing aute laborum cillum amet voluptate consectetur aliqua mo
 nostrud ut. Elit ex cupidatat ex aliquip id magna incididunt dolor veniam. Ex Lorem duis ut \
 ullamco laborum fugiat consequat do amet ullamco. Occaecat ut aliqua irure excepteur minim \
 excepteur voluptate duis exercitation occaecat."
+        )
 
         long_text = Text(
             long_text_str, colors=long_text_colors, style="bold", justify="center"

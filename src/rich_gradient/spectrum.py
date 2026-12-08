@@ -28,9 +28,9 @@ Usage example:
 
 __all__ = ["COLOR_STOPS", "GradientTheme", "Spectrum"]
 
+from collections.abc import Iterator
 from itertools import cycle
 from random import Random
-from collections.abc import Iterator
 from typing import Dict, List, Optional
 
 from rich.color import Color
@@ -41,7 +41,6 @@ from rich.table import Table as RichTable
 from rich.text import Text
 
 from rich_gradient._color_ext import ensure_installed, get_css_map, parse_color
-from rich_gradient._logger import logger
 from rich_gradient.config import config
 from rich_gradient.theme import GRADIENT_TERMINAL_THEME, GradientTheme
 
@@ -52,23 +51,23 @@ try:
     COLOR_STOPS = dict(getattr(config, "colors", {}) or {})
 except (AttributeError, TypeError, ValueError):
     COLOR_STOPS = {
-        "red": "#FF0000", #  1
-        "tomato": "#FF5500", #  2
-        "orange": "#FF9900", #  3
-        "gold": "#FFCC00", #  4
-        "yellow": "#FFFF00", #  5
-        "green": "#AAFF00", #  6
-        "lime": "#00FF00", #  7
-        "mint": "#00FF99", #  8
-        "cyan": "#00FFFF", #  9
-        "lightblue": "#00CCFF", #  10
-        "skyblue": "#0099FF", #  11
-        "blue": "#5066FF", #  12
-        "purple": "#8055FF", #  13
-        "violet": "#B033FF", #  14
-        "magenta": "#FF00FF", #  15
-        "pink": "#FF00AA", #  16
-        "rose": "#FF0055", #  17
+        "red": "#FF0000",  #  1
+        "tomato": "#FF5500",  #  2
+        "orange": "#FF9900",  #  3
+        "gold": "#FFCC00",  #  4
+        "yellow": "#FFFF00",  #  5
+        "green": "#AAFF00",  #  6
+        "lime": "#00FF00",  #  7
+        "mint": "#00FF99",  #  8
+        "cyan": "#00FFFF",  #  9
+        "lightblue": "#00CCFF",  #  10
+        "skyblue": "#0099FF",  #  11
+        "blue": "#5066FF",  #  12
+        "purple": "#8055FF",  #  13
+        "violet": "#B033FF",  #  14
+        "magenta": "#FF00FF",  #  15
+        "pink": "#FF00AA",  #  16
+        "rose": "#FF0055",  #  17
     }
 
 

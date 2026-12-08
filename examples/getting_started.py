@@ -1,4 +1,5 @@
 """A demo of the AnimatedText class from rich-gradient."""
+
 from rich.console import Console
 
 from rich_gradient.gradient import Gradient

@@ -14,7 +14,8 @@ Use `uv` for everything — do not use bare `pip`/`python`.
 - Run all tests: `uv run pytest`
 - Run a single test file/case: `uv run pytest tests/test_gradient.py -k test_name`
 - Run benchmarks: `uv run pytest tests/benchmark_perf.py`
-- Type check: `uv run mypy`
+- Lint and format: `uv run ruff check .` and `uv run ruff format .` (ruff is the only formatter; pre-commit runs both)
+- Type check: `uv run mypy` (strict mode, configured in `pyproject.toml`)
 - Build docs locally: `uv run zensical serve`
 - Build docs (CI check): `uv run zensical build --clean`
 - Build wheel: `uv build`

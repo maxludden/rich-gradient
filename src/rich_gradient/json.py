@@ -10,8 +10,8 @@ from rich.align import AlignMethod, VerticalAlignMethod
 from rich.console import Console, ConsoleRenderable
 from rich.json import JSON as RichJSON
 
-from rich_gradient.gradient import (ColorType, Gradient, HighlightRegexType,
-                                    HighlightWordsType)
+from rich_gradient._highlight import HighlightRegexType, HighlightWordsType
+from rich_gradient.gradient import ColorType, Gradient
 
 
 class JSON(Gradient):
@@ -153,12 +153,19 @@ class JSON(Gradient):
         """
         serializer = {
             k: kwargs.pop(k)
-            for k in ("skip_keys", "ensure_ascii", "check_circular", "allow_nan", "default", "sort_keys")
+            for k in (
+                "skip_keys",
+                "ensure_ascii",
+                "check_circular",
+                "allow_nan",
+                "default",
+                "sort_keys",
+            )
             if k in kwargs
         }
         indent = kwargs.pop("indent", 2)
         dumps_options = {
-            ('skipkeys' if k == 'skip_keys' else k): v for k, v in serializer.items()
+            ("skipkeys" if k == "skip_keys" else k): v for k, v in serializer.items()
         }
         text = json_module.dumps(data, indent=indent, **dumps_options)
         return cls(

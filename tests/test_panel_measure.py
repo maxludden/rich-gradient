@@ -11,7 +11,9 @@ from rich_gradient.panel import Panel
 
 def _console(width: int = 80) -> Console:
     """Return a non-terminal console with a fixed width for deterministic output."""
-    return Console(width=width, force_terminal=True, color_system="truecolor", record=True)
+    return Console(
+        width=width, force_terminal=True, color_system="truecolor", record=True
+    )
 
 
 def test_panel_measures_at_content_width() -> None:

@@ -21,8 +21,14 @@ from rich.align import Align, AlignMethod, VerticalAlignMethod
 from rich.cells import get_character_cell_size
 from rich.color import Color, ColorParseError
 from rich.color_triplet import ColorTriplet
-from rich.console import (Console, ConsoleOptions, ConsoleRenderable, Group,
-                          RenderableType, RenderResult)
+from rich.console import (
+    Console,
+    ConsoleOptions,
+    ConsoleRenderable,
+    Group,
+    RenderableType,
+    RenderResult,
+)
 from rich.jupyter import JupyterMixin
 from rich.measure import Measurement
 from rich.panel import Panel
@@ -32,8 +38,12 @@ from rich.text import Text as RichText
 
 from rich_gradient._color_ext import parse_color
 from rich_gradient._gradient_ramp import GradientRamp
-from rich_gradient._highlight import (HighlightRegex, HighlightRegexType,
-                                      HighlightWords, HighlightWordsType)
+from rich_gradient._highlight import (
+    HighlightRegex,
+    HighlightRegexType,
+    HighlightWords,
+    HighlightWordsType,
+)
 from rich_gradient.spectrum import Spectrum, validate_hues
 
 ColorType: TypeAlias = str | Color | ColorTriplet | tuple[int, int, int]
@@ -162,10 +172,14 @@ class Gradient(JupyterMixin):
         justify: AlignMethod = "left",
         vertical_justify: VerticalAlignMethod = "middle",
         repeat_scale: float | None = None,
-        highlight_words: HighlightWordsType | HighlightWords | \
-            Sequence[HighlightWords] | None = None,
-        highlight_regex: HighlightRegexType | HighlightRegex | \
-            Sequence[HighlightRegex] | None = None,
+        highlight_words: HighlightWordsType
+        | HighlightWords
+        | Sequence[HighlightWords]
+        | None = None,
+        highlight_regex: HighlightRegexType
+        | HighlightRegex
+        | Sequence[HighlightRegex]
+        | None = None,
         animate: bool = False,
         trailing_newline: bool = True,
         animated: bool | None = None,
@@ -210,9 +224,9 @@ class Gradient(JupyterMixin):
         # Parse and store color stops
         foreground_colors: list[ColorType] = list(colors or [])
         background_colors: list[ColorType] = list(bg_colors or [])
-        self.colors = foreground_colors  # type: ignore[assignment]
+        self.colors = foreground_colors
         # Help type-checkers understand the setter accepts ColorType values
-        self.bg_colors = cast(list[ColorType] | None, background_colors)  # type: ignore[assignment]
+        self.bg_colors = cast(list[ColorType] | None, background_colors)
         self._active_stops = self._initialize_color_stops()
         self._highlight_rules: list[_HighlightRule] = []
         self._highlight_map_cache: dict[str, list[Style | None]] = {}
@@ -295,9 +309,7 @@ class Gradient(JupyterMixin):
         return self._renderables
 
     @renderables.setter
-    def renderables(
-        self, value: RenderableType | Iterable[RenderableType]
-    ) -> None:
+    def renderables(self, value: RenderableType | Iterable[RenderableType]) -> None:
         """Set and normalize the list of renderables.
 
         Args:
@@ -334,7 +346,9 @@ class Gradient(JupyterMixin):
             if isinstance(item, str):
                 normalized.append(cast(ConsoleRenderable, RichText.from_markup(item)))
             else:
-                normalized.append(cast(ConsoleRenderable, item))  # RichCast renders via Group
+                normalized.append(
+                    cast(ConsoleRenderable, item)
+                )  # RichCast renders via Group
         self._renderables = normalized
 
     @property
@@ -786,7 +800,9 @@ class Gradient(JupyterMixin):
             return foreground, background, float(self.repeat_scale)
 
         background_varies = len(set(background)) > 1
-        needs_mirror = len(foreground) > 2 or (background_varies and len(background) > 2)
+        needs_mirror = len(foreground) > 2 or (
+            background_varies and len(background) > 2
+        )
         if not needs_mirror:
             return foreground, background, 1.0
         if len(foreground) == 2:
@@ -855,7 +871,7 @@ class Gradient(JupyterMixin):
             Returns:
                 Linear-light value, 0-1.
             """
-            return (c / 255.0) ** self._GAMMA_CORRECTION
+            return float((c / 255.0) ** self._GAMMA_CORRECTION)
 
         def to_srgb(x: float) -> float:
             """Convert a linear-light value back to an sRGB channel.
@@ -866,7 +882,7 @@ class Gradient(JupyterMixin):
             Returns:
                 Channel value, 0-255.
             """
-            return (x ** (1.0 / self._GAMMA_CORRECTION)) * 255.0
+            return float((x ** (1.0 / self._GAMMA_CORRECTION)) * 255.0)
 
         lr0, lg0, lb0 = to_linear(r0), to_linear(g0), to_linear(b0)
         lr1, lg1, lb1 = to_linear(r1), to_linear(g1), to_linear(b1)
@@ -1142,8 +1158,8 @@ class Gradient(JupyterMixin):
         )
 
     def _interpolated_color(
-        self, frac: float, stops: list, _count: int | None = None
-    ):
+        self, frac: float, stops: list[ColorTriplet], _count: int | None = None
+    ) -> tuple[float, float, float]:
         """Return the interpolated color at a fraction (for tests).
 
         Args:

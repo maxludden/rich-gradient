@@ -51,7 +51,18 @@ table = Table(
     title="Renderables that work",
     rainbow=True,
 )
-for item in ("Text", "Gradient", "Panel", "Rule", "Markdown", "Table", "Tree", "Columns", "Pretty", "Syntax"):
+for item in (
+    "Text",
+    "Gradient",
+    "Panel",
+    "Rule",
+    "Markdown",
+    "Table",
+    "Tree",
+    "Columns",
+    "Pretty",
+    "Syntax",
+):
     table.add_row(item, "✓")
 
 Console().print(table)
@@ -103,7 +114,9 @@ from rich_gradient._highlight import HighlightRegex, HighlightWords
 
 rules_words = [
     HighlightWords(words=("error", "warning"), style=Style.parse("bold #f00")),
-    HighlightWords(words=("hint",), style=Style.parse("italic cyan"), case_sensitive=False),
+    HighlightWords(
+        words=("hint",), style=Style.parse("italic cyan"), case_sensitive=False
+    ),
 ]
 
 rules_regex = [

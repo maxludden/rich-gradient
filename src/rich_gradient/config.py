@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 from loguru import logger
-
 from rich.color import ColorParseError
 
 from ._color_ext import ensure_installed, parse_color
@@ -97,7 +96,9 @@ def _clean_colors(candidate: Any, *, source: str) -> dict[str, str]:
         try:
             parse_color(value)
         except ColorParseError:
-            logger.warning(f"Ignoring color {name!r}: {value!r} from {source} is invalid")
+            logger.warning(
+                f"Ignoring color {name!r}: {value!r} from {source} is invalid"
+            )
             continue
         cleaned[name] = value
     return cleaned
@@ -186,7 +187,7 @@ class RichGradientConfig:
         colors: Mapping of color name to color value.
     """
 
-    DEFAULT_CONFIG: ClassVar[dict] = {
+    DEFAULT_CONFIG: ClassVar[dict[str, Any]] = {
         "rich-gradient-home-dir": str(Path.home() / ".rich-gradient"),
         "animate": True,
         "colors": Colors().as_dict(),
@@ -194,7 +195,7 @@ class RichGradientConfig:
 
     home_dir: Path
     animate: bool
-    colors: dict
+    colors: dict[str, str]
 
     @property
     def spectrum_colors(self) -> list[str]:
@@ -266,7 +267,9 @@ class RichGradientConfig:
                 data = None
             if isinstance(data, dict):
                 if "colors" in data:
-                    file_colors = _clean_colors(data.pop("colors"), source=str(cfg_file))
+                    file_colors = _clean_colors(
+                        data.pop("colors"), source=str(cfg_file)
+                    )
                 if "animate" in data:
                     data["animate"] = _parse_bool(
                         data["animate"], default=merged["animate"], source=str(cfg_file)

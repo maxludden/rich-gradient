@@ -226,7 +226,7 @@ class AnimatedRule(AnimatedGradient):
     # For Rules, let the underlying RichRule handle width/align. Avoid the
     # outer Align wrapper from AnimatedGradient to prevent the line from
     # collapsing under nested alignment contexts.
-    def get_renderable(self) -> AnimatedRule:  # type: ignore[override]
+    def get_renderable(self) -> AnimatedRule:
         """Return the rule itself as the Live renderable.
 
         Returns:

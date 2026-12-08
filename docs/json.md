@@ -11,7 +11,12 @@ from rich.console import Console
 from rich_gradient import JSON
 
 console = Console()
-console.print(JSON('{"project": "rich-gradient", "stable": true}', colors=["#38bdf8", "#a855f7", "#f97316"]))
+console.print(
+    JSON(
+        '{"project": "rich-gradient", "stable": true}',
+        colors=["#38bdf8", "#a855f7", "#f97316"],
+    )
+)
 ```
 
 Build one straight from a Python object with `JSON.from_data`:

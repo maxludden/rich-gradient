@@ -48,7 +48,9 @@ STATIC_FACTORIES: dict[str, StaticFactory] = {
 
 ANIMATED_FACTORIES: dict[str, AnimatedFactory] = {
     "AnimatedGradient": lambda **kw: AnimatedGradient("text", console=Console(), **kw),
-    "AnimatedMarkdown": lambda **kw: AnimatedMarkdown("# Title", console=Console(), **kw),
+    "AnimatedMarkdown": lambda **kw: AnimatedMarkdown(
+        "# Title", console=Console(), **kw
+    ),
     "AnimatedPanel": lambda **kw: AnimatedPanel("text", console=Console(), **kw),
     "AnimatedRule": lambda **kw: AnimatedRule("title", console=Console(), **kw),
     "AnimatedText": lambda **kw: AnimatedText("text", console=Console(), **kw),
