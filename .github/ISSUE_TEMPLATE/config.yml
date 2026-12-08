@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🙏 Ask a question
+    url: https://github.com/maxludden/rich-gradient/discussions/categories/q-a
+    about: Usage questions go in Discussions, not Issues.
+  - name: 💡 Suggest an idea
+    url: https://github.com/maxludden/rich-gradient/discussions/categories/ideas
+    about: Feature requests and new gradient effects.
