@@ -614,7 +614,7 @@ as:
         - 'springgreen'
         - 'dodgerblue'
     - rich.color.Color names:
-        - 'grey0'
+        - 'grey62'
         - 'purple4'
     - rich.color.Color objects
 
@@ -631,7 +631,7 @@ is superfluous!\n\nThis gradient uses:
         specified_colors.highlight_words(["gold1"], style="gold1")
         specified_colors.highlight_regex(r"springgreen", style="#00FF7F")
         specified_colors.highlight_regex(r"dodgerblue", style="#1E90FF")
-        specified_colors.highlight_regex(r"grey0", style="grey0")
+        specified_colors.highlight_regex(r"grey62", style="grey62")
         specified_colors.highlight_regex(r"purple4", style="purple4")
         specified_colors.highlight_regex(r"#f09", style="#f09")
         specified_colors.highlight_regex(r"#ff0000|\(255, 0, 0\)", style="#f00")
