@@ -3,8 +3,6 @@
 
 from __future__ import annotations
 
-from typing import Optional
-
 from rich.console import Console
 from rich.default_styles import DEFAULT_STYLES as RICH_DEFAULT_STYLES
 from rich.style import Style, StyleType

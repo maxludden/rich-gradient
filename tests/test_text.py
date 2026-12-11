@@ -4,7 +4,6 @@ Test suite for Text class covering initialization, color parsing, interpolation,
 
 import pytest
 from rich.color import Color
-from rich.style import Style
 from rich.text import Text as RichText
 
 from rich_gradient.text import Text

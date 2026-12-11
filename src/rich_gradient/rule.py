@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Optional
 
 from rich.align import AlignMethod
 from rich.color import ColorParseError
