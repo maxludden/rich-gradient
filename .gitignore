@@ -28,6 +28,7 @@ docs/img/.DS_Store
 .cspell/
 cspell.json
 .vscode/
+.codeedit/
 .idea/
 
 # project-specific outputs
