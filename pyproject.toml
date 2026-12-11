@@ -72,7 +72,6 @@ select = [
 ]
 ignore = [
     "E501", # Line too long in examples and legacy code
-    "F401", # Unused imports
     "E741", # Ambiguous variable name
 ]
 
@@ -81,7 +80,6 @@ ignore = [
 "tests/**" = ["D"]
 "examples/**" = ["D"]
 "docs/**" = ["D"]
-"tmp_dl/**" = ["D"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

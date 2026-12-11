@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Optional
 
 from rich.align import AlignMethod, VerticalAlignMethod
 from rich.console import Console, RenderableType

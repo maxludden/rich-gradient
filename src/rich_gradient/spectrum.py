@@ -31,7 +31,6 @@ __all__ = ["COLOR_STOPS", "GradientTheme", "Spectrum"]
 from collections.abc import Iterator
 from itertools import cycle
 from random import Random
-from typing import Dict, List, Optional
 
 from rich.color import Color
 from rich.color_triplet import ColorTriplet
@@ -40,7 +39,7 @@ from rich.style import Style, StyleType
 from rich.table import Table as RichTable
 from rich.text import Text
 
-from rich_gradient._color_ext import ensure_installed, get_css_map, parse_color
+from rich_gradient._color_ext import ensure_installed, parse_color
 from rich_gradient.config import config
 from rich_gradient.theme import GRADIENT_TERMINAL_THEME, GradientTheme
 

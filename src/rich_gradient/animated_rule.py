@@ -11,7 +11,6 @@ from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from threading import Event, Thread
 from time import sleep
-from typing import Optional
 
 from rich.align import AlignMethod
 from rich.color import ColorParseError

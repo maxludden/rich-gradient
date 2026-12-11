@@ -6,7 +6,6 @@ import pytest
 from rich.color import ColorParseError
 from rich.console import Console
 from rich.panel import Panel
-from rich.segment import Segment
 from rich_color_ext import install
 
 from rich_gradient import Gradient, Text
@@ -60,7 +59,7 @@ def test_text_empty_string():
     """
     Test that Text with empty string input produces no output but does not error.
     """
-    from re import MULTILINE, compile, match
+    from re import MULTILINE, compile
 
     txt = Text("")
     out = render_to_text(txt)

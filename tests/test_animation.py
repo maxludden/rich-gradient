@@ -10,7 +10,6 @@ import pytest
 from rich.console import Console
 
 from rich_gradient import (
-    CONFIG,  # type: ignore[reportMissingTypeStubs]
     AnimatedGradient,
     Gradient,
 )
