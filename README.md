@@ -48,6 +48,12 @@ animated variants, and utilities for building palettes.
   Invalid settings are ignored with a logged warning rather than raising.
 - Optional Rich traceback formatting via `rich_gradient.install_tracebacks()`.
 
+### What's new in v0.4.6
+
+- **Removed** — the demo functions and `__main__` blocks in the library modules, so `python -m rich_gradient.<module>` no longer prints a demo; run the scripts in [`examples/`](https://github.com/maxludden/rich-gradient/tree/main/examples) instead. `default_styles.get_default_styles()` is gone too; use `DEFAULT_STYLES`.
+- **Changed** — the package passes `mypy --strict`, so type checkers see more precise types. Rendering is unchanged.
+- **Docs** — API reference pages moved to `/reference/<name>/` (old addresses redirect), with new pages for `Markdown`, `AnimatedMarkdown`, and `AnimatedRule`. The animation demos are MP4s instead of GIFs, and the source distribution no longer bundles the docs images.
+
 ### What's new in v0.4.5
 
 - **Docs** — the documentation site now uses the [zensical-gradient-theme](https://pypi.org/project/zensical-gradient-theme/). No library changes.

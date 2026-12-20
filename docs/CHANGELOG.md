@@ -5,13 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## v0.4.6 - 2026-12-20 | <span style="color: rgb(215, 255, 100)">Leaner package, tidier docs</span>
+
+Rendering is unchanged. This release removes the demo code from the library, tightens its type hints, and reorganizes the docs and examples.
 
 ### Changed
 
 - API reference pages moved from `/<name>_ref/` to `/reference/<name>/`, and the old addresses redirect to the new ones. Guide addresses are unchanged.
 - Example scripts are named after the feature they show (`examples/panel.py`, `examples/text.py`, ...) and run from any folder.
 - The source distribution no longer includes the docs images.
+- The package passes `mypy --strict`, so its type hints are more precise (for example `colors: dict[str, str]`).
 - The animation demos in the docs are MP4 videos instead of GIFs, cutting them from 18.8 MB to 2.7 MB.
 - The README's "Color Formats" image is `docs/img/text-color-formats.svg`. `docs/img/v0.3.4/` is kept unchanged for READMEs already on PyPI.
 
