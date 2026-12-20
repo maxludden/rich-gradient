@@ -30,6 +30,7 @@ cspell.json
 .vscode/
 .codeedit/
 .idea/
+.claude/settings.local.json
 
 # project-specific outputs
 out/
