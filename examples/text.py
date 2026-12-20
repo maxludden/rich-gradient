@@ -154,9 +154,7 @@ def color_formats() -> None:
             width=64,
         )
     )
-    save_svg(
-        console, "v0.3.4/gradient_text_custom_colors.svg", unique_id="text_example_4"
-    )
+    save_svg(console, "text-color-formats.svg", unique_id="text_example_4")
 
 
 def save(

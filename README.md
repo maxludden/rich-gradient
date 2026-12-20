@@ -185,7 +185,7 @@ by passing them as a list of colors to the `colors` parameter.
 
 Color can be parsed from a variety of formats including:
 
-![3 or 6 digit hex colors, rgb/rgba colors, and CSS3 Named Colors](https://raw.githubusercontent.com/maxludden/rich-gradient/main/docs/img/v0.3.4/gradient_text_custom_colors.svg)
+![3 or 6 digit hex colors, rgb/rgba colors, and CSS3 Named Colors](https://raw.githubusercontent.com/maxludden/rich-gradient/main/docs/img/text-color-formats.svg)
 
 Colors are parsed with Rich's own parser first, falling back to
 [`rich-color-ext`](https://github.com/maxludden/rich-color-ext) for CSS names

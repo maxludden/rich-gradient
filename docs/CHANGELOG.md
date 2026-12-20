@@ -12,10 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - API reference pages moved from `/<name>_ref/` to `/reference/<name>/`, and the old addresses redirect to the new ones. Guide addresses are unchanged.
 - Example scripts are named after the feature they show (`examples/panel.py`, `examples/text.py`, ...) and run from any folder.
 - The source distribution no longer includes the docs images.
+- The animation demos in the docs are MP4 videos instead of GIFs, cutting them from 18.8 MB to 2.7 MB.
+- The README's "Color Formats" image is `docs/img/text-color-formats.svg`. `docs/img/v0.3.4/` is kept unchanged for READMEs already on PyPI.
 
 ### Added
 
 - Reference pages for `Markdown`, `AnimatedMarkdown`, and `AnimatedRule`.
+- `tests/test_docs_images.py`, which fails when an image that a published README loads is missing, when an image link is broken, or when an image in `docs/img/` is unused.
 
 ### Removed
 
