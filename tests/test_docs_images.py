@@ -17,7 +17,8 @@ DOCS = ROOT / "docs"
 IMG = DOCS / "img"
 
 pytestmark = pytest.mark.skipif(
-    not IMG.is_dir(), reason="docs/img is not shipped in the source distribution"
+    not IMG.is_dir() and not (ROOT / ".git").exists(),
+    reason="docs/img is not shipped in the source distribution",
 )
 
 #: Images that released READMEs (v0.3.12 to v0.4.5) load from ``main`` by URL.
@@ -42,6 +43,8 @@ _MAIN_URL = re.compile(
     r"(?:refs/heads/)?main/docs/img/([\w./-]+)"
 )
 _RELATIVE = re.compile(r"""["'(]img/([\w./-]+)""")
+_TOML_IMAGE = re.compile(r"""["']img/([\w./-]+)["']""")
+_QUOTED_NAME = re.compile(r"""["']([\w./-]+\.(?:svg|png|gif|mp4))["']""")
 
 
 def _image_files() -> list[str]:
@@ -84,10 +87,35 @@ def test_linked_images_exist() -> None:
     assert not missing, f"missing images: {missing}"
 
 
+def _theme_images() -> set[str]:
+    """Collect the images ``zensical.toml`` uses, such as the logo and favicon.
+
+    Returns:
+        Paths relative to ``docs/img``.
+    """
+    return set(_TOML_IMAGE.findall((ROOT / "zensical.toml").read_text("utf-8")))
+
+
+def _example_outputs() -> set[str]:
+    """Collect the image names the example scripts pass as string literals.
+
+    Returns:
+        Paths relative to ``docs/img``.
+    """
+    names: set[str] = set()
+    for script in (ROOT / "examples").glob("*.py"):
+        names.update(_QUOTED_NAME.findall(script.read_text(encoding="utf-8")))
+    return names
+
+
+def test_theme_images_exist() -> None:
+    """The logo and favicon that ``zensical.toml`` names exist."""
+    missing = sorted(name for name in _theme_images() if not (IMG / name).is_file())
+    assert not missing, f"missing theme images: {missing}"
+
+
 def test_no_unused_images() -> None:
-    """Every image is pinned, linked, or written by an example script."""
-    used = set(PINNED) | _linked_images()
-    sources = [ROOT / "zensical.toml", *sorted((ROOT / "examples").glob("*.py"))]
-    text = "\n".join(p.read_text(encoding="utf-8") for p in sources)
-    unused = [name for name in _image_files() if name not in used and name not in text]
+    """Every image is pinned, linked, used by the theme, or written by an example."""
+    used = set(PINNED) | _linked_images() | _theme_images() | _example_outputs()
+    unused = [name for name in _image_files() if name not in used]
     assert not unused, f"unused images in docs/img: {unused}"
