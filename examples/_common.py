@@ -20,8 +20,11 @@ def save_svg(console: Console, name: str, unique_id: str | None = None) -> None:
         unique_id: Fixed id for the SVG's CSS classes. Defaults to None, which
             derives one from the content.
     """
+    path = IMG_DIR / name
+    # Source distributions leave out docs/img, so the folder may not exist.
+    path.parent.mkdir(parents=True, exist_ok=True)
     console.save_svg(
-        str(IMG_DIR / name),
+        str(path),
         title="rich-gradient",
         theme=GRADIENT_TERMINAL_THEME,
         unique_id=unique_id,
