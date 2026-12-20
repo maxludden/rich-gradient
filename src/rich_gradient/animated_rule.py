@@ -10,7 +10,6 @@ from __future__ import annotations
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from threading import Event, Thread
-from time import sleep
 
 from rich.align import AlignMethod
 from rich.color import ColorParseError
@@ -327,12 +326,3 @@ class AnimatedRule(AnimatedGradient):
                 f"characters must be one of {list(CHARACTER_MAP.values())}"
             )
         self._rule_char = value
-
-
-if __name__ == "__main__":  # pragma: no cover
-    _console = Console(width=64)
-    _console.line(2)
-    animated_rule = AnimatedRule(title="Animated Gradient Rule", rainbow=True)
-    animated_rule.start()
-    sleep(5)
-    animated_rule.stop()

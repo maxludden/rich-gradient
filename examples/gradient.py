@@ -2,17 +2,11 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
+from _common import save_svg
 from rich.console import Console
 from rich.markdown import Markdown
 
 from rich_gradient.panel import Panel
-from rich_gradient.theme import GRADIENT_TERMINAL_THEME
-
-PANEL_OUTPUT = (
-    Path(__file__).resolve().parents[1] / "docs" / "img" / "gradient-panel.svg"
-)
 
 
 def render_panel_example() -> None:
@@ -35,11 +29,7 @@ def render_panel_example() -> None:
         highlight_words={"Gradient Panels": "#ffffff"},
     )
     console.print(gradient_panel, justify="center")
-    console.save_svg(
-        str(PANEL_OUTPUT),
-        title="rich-gradient",
-        theme=GRADIENT_TERMINAL_THEME,
-    )
+    save_svg(console, "gradient-panel.svg")
 
 
 def main() -> None:

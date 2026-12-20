@@ -10,11 +10,8 @@ from typing import Any, Literal
 
 from rich import get_console
 from rich.align import Align, AlignMethod, VerticalAlignMethod
-from rich.console import Console, ConsoleRenderable, Group, NewLine, RenderableType
+from rich.console import Console, ConsoleRenderable, RenderableType
 from rich.live import Live
-from rich.panel import Panel
-from rich.table import Table as RichTable
-from rich.text import Text as RichText
 
 from rich_gradient.gradient import ColorType, Gradient
 
@@ -406,82 +403,3 @@ class AnimatedGradient(Gradient):
         """
         requested = True if animate is None else bool(animate)
         return requested and _config_module.config.animation_enabled
-
-
-# MARK: Example
-def animated_gradient_example() -> None:
-    """Run an example of AnimatedGradient with multiple rich renderables."""
-    _console = Console(width=64)
-
-    def _generate_table() -> RichTable:
-        """Generate a sample table to include in the animated gradient."""
-        table = RichTable(collapse_padding=False, expand=True, width=40)
-        table.add_column("Renderable", justify="right", ratio=4)
-        table.add_column("Works", justify="center", ratio=1)
-
-        renderable_list: list[str] = [
-            "rich.text.Text",
-            "rich.panel.Panel",
-            "rich.console.Group",
-            "rich.rule.Rule",
-            "rich.emoji.Emoji",
-            "rich.markdown.Markdown",
-            "rich.table.Table",
-            "rich.columns.Columns",
-        ]
-        for renderable in renderable_list:
-            table.add_row(renderable, ":heavy_check_mark:")
-        return table
-
-    def _generate_group(table: RichTable) -> Group:
-        """Generate a group containing a panel and the provided table.
-
-        Args:
-            table: The table to show inside the panel.
-
-        Returns:
-            A group of the panel followed by a blank line.
-        """
-        return Group(
-            Panel(
-                Group(
-                    RichText(
-                        "This is an animated gradient that contains: \n\
-panel and table in a group inside a panel!\n\n",
-                        style="bold",
-                        justify="center",
-                    ),
-                    Align(table, align="center"),
-                ),
-                title="Animated Gradient Example",
-                padding=(1, 2),
-            ),
-            NewLine(),
-        )
-
-    _console.line()
-    table = _generate_table()
-    renderable = _generate_group(table)
-
-    # Create the AnimatedGradient
-    animated_gradient = AnimatedGradient(
-        renderable,
-        rainbow=True,
-        highlight_words={
-            "Animated Gradient Example": "bold white",
-            "Renderable": "bold white",
-            "Works": "bold white",
-            ".": "#ccc",
-            "✔": "#0f0",
-        },
-        justify="center",
-        console=_console,
-        duration=5.0,
-    )
-
-    # Run the animation
-    animated_gradient.run()
-
-
-if __name__ == "__main__":
-    animated_gradient_example()

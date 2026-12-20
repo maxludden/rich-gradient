@@ -160,25 +160,3 @@ class Pretty(Gradient):
     def pretty(self) -> RichPretty:
         """The underlying Rich Pretty renderable."""
         return self._pretty
-
-
-def demo() -> None:
-    """Render a small gradient pretty-printer demo to the terminal."""
-    console = Console(width=80)
-    payload = {
-        "project": "rich-gradient",
-        "renderables": ["Table", "Tree", "Columns", "Pretty", "Syntax"],
-        "status": {"tests": "passing", "docs": "updated"},
-    }
-    pretty = Pretty(
-        payload,
-        colors=["#f43f5e", "#f59e0b", "#22c55e"],
-        indent_guides=True,
-        expand_all=True,
-        highlight_words={"passing": "bold green", "updated": "bold cyan"},
-    )
-    console.print(pretty)
-
-
-if __name__ == "__main__":
-    demo()

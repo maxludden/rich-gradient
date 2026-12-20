@@ -179,17 +179,3 @@ class JSON(Gradient):
     def json(self) -> RichJSON:
         """The underlying Rich JSON renderable."""
         return self._json
-
-
-def demo() -> None:
-    """Render a small gradient JSON demo to the terminal."""
-    Console(width=60).print(
-        JSON.from_data(
-            {"name": "rich-gradient", "tags": ["rich", "gradient"], "stable": True},
-            colors=["#f43f5e", "#f59e0b", "#22c55e"],
-        )
-    )
-
-
-if __name__ == "__main__":
-    demo()

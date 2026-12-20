@@ -1,17 +1,16 @@
-"""A demo of the AnimatedText class from rich-gradient."""
+"""Render the README's opening image: a short gradient description of the library."""
 
+from __future__ import annotations
+
+from _common import save_svg
 from rich.console import Console
 
-from rich_gradient.gradient import Gradient
-from rich_gradient.panel import Panel
-from rich_gradient.text import Text
-from rich_gradient.theme import GRADIENT_TERMINAL_THEME, GradientTheme
-
-console = Console(record=True, width=64, theme=GradientTheme())
+from rich_gradient import Gradient, GradientTheme, Text
 
 
-def description():
-    """Description of rich-gradient."""
+def main() -> None:
+    """Print the library description with a gradient and save it."""
+    console = Console(record=True, width=64, theme=GradientTheme())
     console.line()
     console.print(
         Gradient(
@@ -25,53 +24,8 @@ def description():
         justify="center",
     )
     console.line()
-    console.save_svg(
-        "docs/img/getting_started.svg",
-        title="rich-gradient",
-        theme=GRADIENT_TERMINAL_THEME,
-    )
-
-
-def quick_example_gradient_text():
-    """Quick example gradient text result."""
-
-    console.line()
-    console.print(Text("    Hello, [b]world[/b]!", colors=["#f00", "#f90", "#FF0"]))
-    console.line()
-    console.save_svg(
-        "docs/img/quick_example_gradient_text.svg",
-        title="rich-gradient",
-        theme=GRADIENT_TERMINAL_THEME,
-    )
-
-
-def quick_start_rainbow_text():
-    """Quick example rainbow text result."""
-
-    console.line()
-    console.print(Text("    All the colors of the rainbow!", rainbow=True))
-    console.line()
-    console.save_svg(
-        "docs/img/quick_example_rainbow_text.svg",
-        title="rich-gradient",
-        theme=GRADIENT_TERMINAL_THEME,
-    )
-
-
-def quick_start_gradient_panel():
-    """rich-gradient panel -t 'Panel Title' "Gradient Panel content..."""
-
-    console.line()
-    console.print(Panel("Gradient Panel content...", title="Panel Title"))
-    console.line()
-    console.save_svg(
-        "docs/img/quick_start_gradient_panel.svg",
-        title="rich-gradient",
-        theme=GRADIENT_TERMINAL_THEME,
-    )
+    save_svg(console, "getting_started.svg")
 
 
 if __name__ == "__main__":
-    # quick_example_gradient_text()
-    # quick_start_rainbow_text()
-    quick_start_gradient_panel()
+    main()

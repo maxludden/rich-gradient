@@ -34,14 +34,13 @@ from random import Random
 
 from rich.color import Color
 from rich.color_triplet import ColorTriplet
-from rich.console import Console
 from rich.style import Style, StyleType
 from rich.table import Table as RichTable
 from rich.text import Text
 
 from rich_gradient._color_ext import ensure_installed, parse_color
 from rich_gradient.config import config
-from rich_gradient.theme import GRADIENT_TERMINAL_THEME, GradientTheme
+from rich_gradient.theme import GradientTheme
 
 ensure_installed()
 
@@ -359,29 +358,3 @@ class Spectrum:
     def rich(self) -> RichTable:
         """The spectrum's preview table (same as ``__rich__()``)."""
         return self.__rich__()
-
-
-def example(save: bool = False) -> None:
-    """Print a preview table of a seeded spectrum.
-
-    Args:
-        save: Record the output and save it to ``docs/img/v0.3.4/spectrum_example.svg``.
-            Defaults to False.
-    """
-    console = Console(record=True, width=64) if save else Console(width=80)
-    console.line(2)
-    spectrum = Spectrum(seed=5)
-    console.print(spectrum, justify="center")
-    console.line(2)
-
-    if save:
-        console.save_svg(
-            "docs/img/v0.3.4/spectrum_example.svg",
-            title="rich-gradient",
-            unique_id="spectrum_example",
-            theme=GRADIENT_TERMINAL_THEME,
-        )
-
-
-if __name__ == "__main__":
-    example(True)

@@ -2,17 +2,11 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
+from _common import save_svg
 from rich.console import Console
 from rich.panel import Panel as RichPanel
 
 from rich_gradient import Panel, Text
-from rich_gradient.theme import GRADIENT_TERMINAL_THEME
-
-IMG_DIR = Path(__file__).resolve().parents[1] / "docs" / "img"
-OUTPUT = IMG_DIR / "panel-overview.svg"
-BORDER_ONLY_OUTPUT = IMG_DIR / "panel-border-only.svg"
 
 
 def main() -> None:
@@ -37,7 +31,7 @@ def main() -> None:
         highlight_words=[(["Gradient", "title"], "bold white on black", False)],
     )
     console.print(gradient_panel, justify="center")
-    console.save_svg(str(OUTPUT), title="rich-gradient", theme=GRADIENT_TERMINAL_THEME)
+    save_svg(console, "panel-overview.svg")
     border_only_example()
 
 
@@ -54,9 +48,7 @@ def border_only_example() -> None:
             expand=False,
         )
     )
-    console.save_svg(
-        str(BORDER_ONLY_OUTPUT), title="rich-gradient", theme=GRADIENT_TERMINAL_THEME
-    )
+    save_svg(console, "panel-border-only.svg")
 
 
 if __name__ == "__main__":

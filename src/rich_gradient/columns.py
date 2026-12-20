@@ -147,21 +147,3 @@ class Columns(Gradient):
     def columns(self) -> RichColumns:
         """The underlying Rich columns renderable."""
         return self._columns
-
-
-def demo() -> None:
-    """Render a small gradient columns demo to the terminal."""
-    console = Console(width=80)
-    columns = Columns(
-        ["Text", "Gradient", "Panel", "Rule", "Table", "Tree", "Syntax", "Pretty"],
-        title="Gradient Columns",
-        colors=["#00ff55", "#00ffdd", "#0b8cf5"],
-        equal=True,
-        columns_expand=True,
-        highlight_words={"Gradient Columns": "bold white"},
-    )
-    console.print(columns)
-
-
-if __name__ == "__main__":
-    demo()

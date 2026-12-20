@@ -1,15 +1,11 @@
-#!/bin/env python3
 """A container for the default styles used by GradientConsole."""
 
 from __future__ import annotations
 
-from rich.console import Console
 from rich.default_styles import DEFAULT_STYLES as RICH_DEFAULT_STYLES
 from rich.style import Style, StyleType
 from rich.table import Table as RichTable
 from rich.text import Text
-from rich.theme import Theme
-from rich.traceback import install as tr_install
 
 DEFAULT_STYLES: dict[str, StyleType] = {
     "none": Style.null(),
@@ -355,15 +351,6 @@ for key, style in DEFAULT_STYLES.items():
         EDITED_STYLES[key] = "[dim]Unchanged[/dim]"
 
 
-def get_default_styles() -> dict[str, StyleType]:
-    """Retrieve rich-gradient's default console styles.
-
-    Returns:
-        The ``DEFAULT_STYLES`` mapping of style names to styles (not a copy).
-    """
-    return DEFAULT_STYLES
-
-
 def formatted_title() -> Text:
     """Create a vibrant title for the styles table.
 
@@ -428,27 +415,3 @@ def styles_table() -> RichTable:
             table.add_section()
 
     return table
-
-
-def example(record: bool = False) -> None:
-    """Print the styles table to the console.
-
-    Args:
-        record: Create the console with ``record=True`` so the output can be
-            exported (e.g. to SVG) afterwards. Defaults to False.
-    """
-    theme = Theme(DEFAULT_STYLES)
-    console = Console(theme=theme, record=record)
-    tr_install(console=console)
-
-    console.print(styles_table(), justify="center")
-
-
-if __name__ == "__main__":
-    example()
-
-
-# Ensure all keys in DEFAULT_STYLES are represented in EDITED_STYLES
-for key in DEFAULT_STYLES:
-    if key not in EDITED_STYLES:
-        EDITED_STYLES[key] = "[dim]Unchanged[/dim]"

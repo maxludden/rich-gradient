@@ -193,29 +193,3 @@ class Syntax(Gradient):
     def syntax(self) -> RichSyntax:
         """The underlying Rich Syntax renderable."""
         return self._syntax
-
-
-def demo() -> None:
-    """Render a small gradient syntax demo to the terminal."""
-    console = Console(width=88)
-    code = """\
-from rich.console import Console
-from rich_gradient import Syntax
-
-console = Console()
-console.print(Syntax("print('hello')", "python"))
-"""
-    syntax = Syntax(
-        code,
-        "python",
-        colors=["#38bdf8", "#a855f7", "#f97316"],
-        line_numbers=True,
-        dedent=True,
-        padding=(1, 2),
-        highlight_words={"Syntax": "bold white"},
-    )
-    console.print(syntax)
-
-
-if __name__ == "__main__":
-    demo()

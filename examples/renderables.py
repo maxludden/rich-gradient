@@ -2,15 +2,11 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
+from _common import save_svg
 from rich.console import Console
 from rich.table import Table as RichTable
 
 from rich_gradient import JSON, Columns, Pretty, ProgressBar, Syntax, Table, Tree
-from rich_gradient.theme import GRADIENT_TERMINAL_THEME
-
-OUTPUT_DIR = Path(__file__).resolve().parents[1] / "docs" / "img"
 
 
 def _save(
@@ -31,12 +27,7 @@ def _save(
     """
     console = Console(record=True, width=width, color_system=color_system)  # type: ignore[arg-type]
     console.print(renderable)
-    console.save_svg(
-        str(OUTPUT_DIR / filename),
-        title="rich-gradient",
-        theme=GRADIENT_TERMINAL_THEME,
-    )
-    print(f"-> saved {filename}\n")
+    save_svg(console, filename)
 
 
 def table_example() -> Table:

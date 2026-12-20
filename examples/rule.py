@@ -2,14 +2,10 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
+from _common import save_svg
 from rich.console import Console, Group
 
 from rich_gradient import Rule
-from rich_gradient.theme import GRADIENT_TERMINAL_THEME
-
-OUTPUT = Path(__file__).resolve().parents[1] / "docs" / "img" / "rule-gallery.svg"
 
 
 def main() -> None:
@@ -25,7 +21,7 @@ def main() -> None:
     )
     console.print(rules)
     console.line()
-    console.save_svg(str(OUTPUT), title="rich-gradient", theme=GRADIENT_TERMINAL_THEME)
+    save_svg(console, "rule-gallery.svg")
 
 
 if __name__ == "__main__":

@@ -501,24 +501,3 @@ class GradientBarColumn(BarColumn):
             pulse_colors=self.pulse_colors,
             finished_colors=self.finished_colors,
         )
-
-
-def demo() -> None:
-    """Render gradient progress bars in progress, complete, and pulsing."""
-    console = Console(width=50)
-    for done in (10, 45, 80):
-        console.print(
-            ProgressBar(
-                total=100, completed=done, colors=["#f43f5e", "#f59e0b", "#22c55e"]
-            )
-        )
-    console.print(
-        ProgressBar(total=100, completed=100, finished_colors=["#22c55e", "#a3e635"])
-    )
-    console.print(
-        ProgressBar(total=None, animation_time=0.0, pulse_colors=["#38bdf8", "#a855f7"])
-    )
-
-
-if __name__ == "__main__":
-    demo()

@@ -11,7 +11,6 @@ from rich.markdown import Markdown as RichMarkdown
 
 from rich_gradient._highlight import HighlightRegexType, HighlightWordsType
 from rich_gradient.gradient import ColorType, Gradient
-from rich_gradient.theme import GRADIENT_TERMINAL_THEME
 
 MarkdownSource: TypeAlias = str | RichMarkdown
 
@@ -239,42 +238,3 @@ class Markdown(Gradient):
             renderable = create_markdown_renderable(markdown, markdown_kwargs)
             self._set_renderables([renderable])
             self._markdown_kwargs = {}
-
-
-MD_TEXT: str = """# **Rich Gradient Markdown**
-
-This is an example of **Markdown** content rendered with `rich-gradient`.
-
-## Features
-
-- Gradient text coloring
-- Support for all standard Markdown elements
-- Customizable colors and styles
-
-```python
-from rich_gradient.markdown import Markdown
-md = Markdown("# Hello, World!", colors=["#f00", "blue"])
-```
-"""
-
-
-def markdown_example(markdown: str = MD_TEXT) -> None:
-    """Render a Markdown example and save it to ``docs/img/markdown_example.svg``.
-
-    Args:
-        markdown: Markdown content to render. Defaults to ``MD_TEXT``, a short
-            sample document.
-    """
-    _console = Console(record=True, width=64)
-    _console.line(2)
-    _console.print(Markdown(markdown))
-    _console.line(2)
-    _console.save_svg(
-        "docs/img/markdown_example.svg",
-        title="rich-gradient",
-        theme=GRADIENT_TERMINAL_THEME,
-    )
-
-
-if __name__ == "__main__":
-    markdown_example()
