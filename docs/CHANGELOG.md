@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- API reference pages moved from `/<name>_ref/` to `/reference/<name>/`. Guide addresses are unchanged.
+- API reference pages moved from `/<name>_ref/` to `/reference/<name>/`, and the old addresses redirect to the new ones. Guide addresses are unchanged.
 - Example scripts are named after the feature they show (`examples/panel.py`, `examples/text.py`, ...) and run from any folder.
 - The source distribution no longer includes the docs images.
 
@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The README's "Color Formats" image shows its grey line, which used to be black on black.
+- The README's "Renderables that work" image and logo load on PyPI, which can't resolve relative image paths.
 
 ## v0.4.5 - 2026-11-24 | <span style="color: rgb(215, 255, 100)">Gradient docs theme</span>
 
