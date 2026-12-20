@@ -46,4 +46,4 @@ from rich_gradient import Inspect
 Console().print(Inspect([1, 2, 3], colors=["#22c55e", "#a3e635"], box=HEAVY))
 ```
 
-For the full signature see the [Inspect reference](inspect_ref.md).
+For the full signature see the [Inspect reference](reference/inspect.md).

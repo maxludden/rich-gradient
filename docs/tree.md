@@ -66,4 +66,4 @@ Like every `Gradient`-based wrapper, `Tree` accepts:
 - `highlight_words` / `highlight_regex`: extra styles applied after the gradient pass.
 - `console`: a specific Rich `Console` to render with.
 
-For the full signature see the [Tree reference](tree_ref.md).
+For the full signature see the [Tree reference](reference/tree.md).

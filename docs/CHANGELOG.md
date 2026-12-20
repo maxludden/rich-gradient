@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+- API reference pages moved from `/<name>_ref/` to `/reference/<name>/`, and the old addresses redirect to the new ones. Guide addresses are unchanged.
+- Example scripts are named after the feature they show (`examples/panel.py`, `examples/text.py`, ...) and run from any folder.
+- The source distribution no longer includes the docs images.
+
+### Added
+
+- Reference pages for `Markdown`, `AnimatedMarkdown`, and `AnimatedRule`.
+
+### Removed
+
+- Demo functions and `__main__` blocks in the library modules, so `python -m rich_gradient.<module>` no longer prints a demo. Run the scripts in `examples/` instead.
+- `rich_gradient.default_styles.get_default_styles()`, which nothing used. Use `DEFAULT_STYLES`.
+- Unused images, `assets/`, `pypi-stats.json`, `.readthedocs.yaml`, and the `config` and `toml` dependency groups.
+
+### Fixed
+
+- The README's "Color Formats" image shows its grey line, which used to be black on black.
+- The README's "Renderables that work" image and logo load on PyPI, which can't resolve relative image paths.
+
 ## v0.4.5 - 2026-11-24 | <span style="color: rgb(215, 255, 100)">Gradient docs theme</span>
 
 No changes to the library itself; this release updates the docs and build setup.

@@ -7,7 +7,6 @@ from typing import Any, TypeAlias
 
 from rich.align import AlignMethod, VerticalAlignMethod
 from rich.console import Console
-from rich.live import Live
 from rich.text import Text as RichText
 from rich.text import TextType
 
@@ -245,24 +244,3 @@ class AnimatedText(AnimatedGradient):
                 self._text_kwargs = dict(text_kwargs)
             if markup is not None:
                 self._markup = bool(markup)
-
-
-if __name__ == "__main__":
-    from time import sleep
-
-    animated_text = AnimatedText(
-        "Hello, World! This is animated gradient text with Rich!",
-        rainbow=True,
-        justify="center",
-        expand=True,
-        animate=True,
-        duration=4.0,
-    )
-    with Live(animated_text, console=_console, refresh_per_second=30.0) as live:
-        animated_text.start()
-        try:
-            dur = animated_text.duration or 4.0
-            sleep(dur)
-        finally:
-            animated_text.stop()
-    _console.line()

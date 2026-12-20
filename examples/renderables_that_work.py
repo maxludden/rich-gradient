@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import io
 from collections.abc import Callable
-from pathlib import Path
 
+from _common import save_svg
 from rich import box
 from rich.console import Console, RenderableType
 
@@ -27,12 +27,8 @@ from rich_gradient import (
     Text,
     Tree,
 )
-from rich_gradient.theme import GRADIENT_TERMINAL_THEME
 
 COLORS = ["#38bdf8", "#a855f7", "#f97316"]
-OUTPUT_PATH = (
-    Path(__file__).resolve().parents[1] / "docs" / "img" / "renderables-that-work.svg"
-)
 
 CODE = """\
 from rich_gradient import Text
@@ -115,7 +111,7 @@ EXAMPLES: dict[str, Callable[[], RenderableType]] = {
 }
 
 
-def save_svg(table: Table) -> None:
+def save_summary(table: Table) -> None:
     """Save ``table`` as an SVG whose width matches the table.
 
     Args:
@@ -124,10 +120,7 @@ def save_svg(table: Table) -> None:
     width = Console().measure(table).maximum
     svg_console = Console(record=True, width=width, file=io.StringIO())
     svg_console.print(table)
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    svg_console.save_svg(
-        str(OUTPUT_PATH), title="rich-gradient", theme=GRADIENT_TERMINAL_THEME
-    )
+    save_svg(svg_console, "renderables-that-work.svg")
 
 
 def main() -> int:
@@ -155,7 +148,7 @@ def main() -> int:
     for name, error in results.items():
         summary.add_row(name, "✓" if error is None else "✗")
     console.print(summary)
-    save_svg(summary)
+    save_summary(summary)
 
     return sum(error is not None for error in results.values())
 

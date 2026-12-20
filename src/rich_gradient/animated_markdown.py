@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import time
 from collections.abc import Mapping, Sequence
 from typing import Any, TypeAlias
 
@@ -14,7 +13,6 @@ from rich_gradient._highlight import HighlightRegexType, HighlightWordsType
 from rich_gradient.animated_gradient import AnimatedGradient
 from rich_gradient.gradient import ColorType
 from rich_gradient.markdown import Markdown, create_markdown_renderable
-from rich_gradient.theme import GRADIENT_TERMINAL_THEME
 
 MarkdownSource: TypeAlias = str | RichMarkdown
 
@@ -206,68 +204,3 @@ class AnimatedMarkdown(AnimatedGradient):
                 renderable = create_markdown_renderable(markdown, markdown_kwargs)
                 self._set_renderables([renderable])
                 self._markdown_kwargs = {}
-
-
-MD_TEXT: str = """# **Animated Markdown Gradient**
-
-This is an example of **Markdown** content rendered with `rich-gradient`.
-
-## Features
-
-- Gradient text coloring
-- Support for all standard Markdown elements
-- Customizable colors and styles
-
-```python
-from rich_gradient.markdown import Markdown
-md = Markdown("# Hello, World!", colors=["#f00", "blue"])
-```
-"""
-
-
-def animated_markdown_example(md: str = MD_TEXT) -> None:
-    """Demonstrate AnimatedMarkdown with example content.
-
-    Args:
-        md (str): Markdown content to render. Defaults to ``MD_TEXT``, a short
-            sample document.
-    """
-    _console = Console(width=64)
-    _console.line(2)
-
-    animated_md = AnimatedMarkdown(
-        md,
-        bg_colors=["#000"],
-        rainbow=True,
-        hues=10,
-        justify="center",
-        vertical_justify="middle",
-        repeat_scale=4.0,
-        highlight_words={"rich-gradient": "bold white"},
-        highlight_regex={"from|import|\\(|\\)": "italic white"},
-        auto_refresh=True,
-        refresh_per_second=30.0,
-        console=_console,
-        transient=False,
-        redirect_stdout=True,
-        redirect_stderr=True,
-        animate=True,
-        duration=5.0,
-    )
-    with animated_md as am:
-        am.start()
-        duration = getattr(am, "duration", None)
-        if duration is None:
-            duration = 5.0
-        time.sleep(duration)
-
-    animated_md.stop()
-    _console.save_svg(
-        "docs/img/animated_markdown_example.svg",
-        title="rich-gradient",
-        theme=GRADIENT_TERMINAL_THEME,
-    )
-
-
-if __name__ == "__main__":
-    animated_markdown_example()

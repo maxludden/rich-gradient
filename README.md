@@ -303,7 +303,7 @@ Pass a list, tuple, or generator to wrap several renderables at once. See
 script that renders every renderable and reports which ones work:
 
 <p align="center">
-  <img src="docs/img/renderables-that-work.svg" alt="Renderables that work" width="240">
+  <img src="https://raw.githubusercontent.com/maxludden/rich-gradient/main/docs/img/renderables-that-work.svg" alt="Renderables that work" width="240">
 </p>
 
 ## Background Gradients
@@ -354,7 +354,7 @@ terminal commands that build on the renderables provided here.
   <br />
   <a href="https://github.com/maxludden/maxludden" style="text-decoration:none; color:inherit;">
     <img
-      src="docs/img/maxlogo.svg"
+      src="https://raw.githubusercontent.com/maxludden/rich-gradient/main/docs/img/maxlogo.svg"
       alt="Max Ludden's Logo"
       width="20%"
     />

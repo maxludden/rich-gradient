@@ -389,24 +389,3 @@ class AnimatedPanel(AnimatedGradient):
         bottom = escape(box.bottom)
         bottom_right = escape(box.bottom_right)
         return rf"{bottom_left}{bottom}+ (.*?) {bottom}+{bottom_right}"
-
-
-if __name__ == "__main__":
-    _console = Console(record=True, width=64)
-    animated_panel = AnimatedPanel(
-        "Rainbow [i]AnimatedPanel[/i] in motion",
-        title="Animated Panel",
-        title_style="bold white",
-        subtitle="Ctrl+C to stop",
-        # rainbow=True,
-        console=_console,
-        padding=(1, 4),
-        justify="center",
-    )
-    try:
-        animated_panel.run()
-    finally:
-        _console.save_svg(
-            "docs/img/animated_panel_example.svg",
-            title="rich-gradient",
-        )

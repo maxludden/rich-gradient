@@ -1,14 +1,11 @@
 """A container for style information, used by `gradient.Gradient'."""
 
-from rich.console import Console
 from rich.style import Style, StyleType
 from rich.table import Table as RichTable
 from rich.terminal_theme import TerminalTheme
 from rich.theme import Theme
 
 from rich_gradient.default_styles import DEFAULT_STYLES, styles_table
-
-_ColorTuple = tuple[int, int, int]
 
 __all__: list[str] = ["GRADIENT_TERMINAL_THEME", "GradientTheme"]
 
@@ -121,9 +118,3 @@ GRADIENT_TERMINAL_THEME = TerminalTheme(
         (255, 255, 255),  # rgb(255, 255, 255),
     ],
 )
-
-if __name__ == "__main__":  # pragma: no cover
-    themes = GradientTheme()
-    console = Console(theme=themes.theme)
-
-    console.print(themes.get_theme_table(), justify="center")

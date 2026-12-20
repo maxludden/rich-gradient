@@ -31,7 +31,6 @@ from rich.console import (
 )
 from rich.jupyter import JupyterMixin
 from rich.measure import Measurement
-from rich.panel import Panel
 from rich.segment import Segment
 from rich.style import Style, StyleType
 from rich.text import Text as RichText
@@ -1171,34 +1170,3 @@ class Gradient(JupyterMixin):
             The ``(r, g, b)`` color at ``frac``.
         """
         return self._interpolate_color(frac, stops)
-
-
-if __name__ == "__main__":  # pragma: no cover
-    # Example Gradient Usage
-    _console = Console()
-    _console.print(
-        Gradient(
-            Panel(
-                RichText.from_markup(
-                    "[b]Gradient[/b] can print any rich.console.ConsoleRenderable \
-in [i]smooth[/i], [b]gradient[/b] color.\nIf no explicit colors are given, a spectrum of \
-colors is generated based on hue.\n\n[b]Gradient[/b] can parse \
-and render gradients from:\n\t- CSS3 named colors ('lime'),\n\t- 3 digit hex colors \
-('#0f0'),\n\t- 6 digit hex colors ('#00ff00'),\n\t- RGB triplets ('rgb(0,255,0)')",
-                    justify="left",
-                ),
-                title="Color Parsing",
-                title_align="left",
-            ),
-            highlight_words={
-                "'lime'": "bold lime",
-                "'#0f0'": "bold #0f0",
-                "'#00ff00'": "bold #00ff00",
-                "'rgb(0,255,0)'": "bold rgb(0,255,0)",
-                "hue": "bold white",
-            },
-            highlight_regex={r"\w+\.\w+": "bold white", r"\w+\.\w+\.\w+": "bold white"},
-            justify="left",
-        ),
-        justify="center",
-    )

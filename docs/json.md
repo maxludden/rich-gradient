@@ -37,4 +37,4 @@ The arguments Rich's `JSON` takes are forwarded: `indent`, `highlight`, `skip_ke
 
 Like every `Gradient`-based wrapper, `JSON` accepts `colors`, `bg_colors`, `rainbow`, `hues`, `repeat_scale`, `justify`, `vertical_justify`, `expand`, `highlight_words`, `highlight_regex`, and `console`. See [`Gradient`](gradient.md).
 
-For the full signature see the [JSON reference](json_ref.md).
+For the full signature see the [JSON reference](reference/json.md).

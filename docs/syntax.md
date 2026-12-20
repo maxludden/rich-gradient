@@ -76,4 +76,4 @@ Like every `Gradient`-based wrapper, `Syntax` accepts:
 - `highlight_words` / `highlight_regex`: extra styles applied after the gradient pass.
 - `console`: a specific Rich `Console` to render with.
 
-For the full signature see the [Syntax reference](syntax_ref.md).
+For the full signature see the [Syntax reference](reference/syntax.md).

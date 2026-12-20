@@ -27,24 +27,27 @@ nav = [
         { "Animation" = "animation.md" },
         { "Configuration" = "configuration.md" },
     ] },
-    { "References" = [
-        { "Animated Text Reference" = "animated_text_ref.md" },
-        { "Animated Gradient Reference" = "animated_gradient_ref.md" },
-        { "Animated Panel Reference" = "animated_panel_ref.md" },
-        { "Columns Reference" = "columns_ref.md" },
-        { "Gradient Reference" = "gradient_ref.md" },
-        { "Inspect Reference" = "inspect_ref.md" },
-        { "JSON Reference" = "json_ref.md" },
-        { "Panel Reference" = "panel_ref.md" },
-        { "Pretty Reference" = "pretty_ref.md" },
-        { "ProgressBar Reference" = "progress_bar_ref.md" },
-        { "Rule Reference" = "rule_ref.md" },
-        { "Spectrum Reference" = "spectrum_ref.md" },
-        { "Syntax Reference" = "syntax_ref.md" },
-        { "Table Reference" = "table_ref.md" },
-        { "Text Reference" = "text_ref.md" },
-        { "Theme Reference" = "theme_ref.md" },
-        { "Tree Reference" = "tree_ref.md" },
+    { "Reference" = [
+        { "AnimatedGradient" = "reference/animated_gradient.md" },
+        { "AnimatedMarkdown" = "reference/animated_markdown.md" },
+        { "AnimatedPanel" = "reference/animated_panel.md" },
+        { "AnimatedRule" = "reference/animated_rule.md" },
+        { "AnimatedText" = "reference/animated_text.md" },
+        { "Columns" = "reference/columns.md" },
+        { "Gradient" = "reference/gradient.md" },
+        { "Inspect" = "reference/inspect.md" },
+        { "JSON" = "reference/json.md" },
+        { "Markdown" = "reference/markdown.md" },
+        { "Panel" = "reference/panel.md" },
+        { "Pretty" = "reference/pretty.md" },
+        { "ProgressBar" = "reference/progress_bar.md" },
+        { "Rule" = "reference/rule.md" },
+        { "Spectrum" = "reference/spectrum.md" },
+        { "Syntax" = "reference/syntax.md" },
+        { "Table" = "reference/table.md" },
+        { "Text" = "reference/text.md" },
+        { "Theme" = "reference/theme.md" },
+        { "Tree" = "reference/tree.md" },
     ] },
     { "Changelog" = "CHANGELOG.md" },
 ]
@@ -57,6 +60,26 @@ logo = "img/rich-gradient-icon.svg"
 favicon = "img/rich-gradient-icon.svg"
 
 [project.plugins.mkdocstrings]
+
+# Keep the API-reference addresses published before 0.4.5 (/<name>_ref/) working.
+[project.plugins.redirects.redirect_maps]
+"animated_gradient_ref.md" = "reference/animated_gradient.md"
+"animated_panel_ref.md" = "reference/animated_panel.md"
+"animated_text_ref.md" = "reference/animated_text.md"
+"columns_ref.md" = "reference/columns.md"
+"gradient_ref.md" = "reference/gradient.md"
+"inspect_ref.md" = "reference/inspect.md"
+"json_ref.md" = "reference/json.md"
+"panel_ref.md" = "reference/panel.md"
+"pretty_ref.md" = "reference/pretty.md"
+"progress_bar_ref.md" = "reference/progress_bar.md"
+"rule_ref.md" = "reference/rule.md"
+"spectrum_ref.md" = "reference/spectrum.md"
+"syntax_ref.md" = "reference/syntax.md"
+"table_ref.md" = "reference/table.md"
+"text_ref.md" = "reference/text.md"
+"theme_ref.md" = "reference/theme.md"
+"tree_ref.md" = "reference/tree.md"
 
 [project.extra]
 social = [

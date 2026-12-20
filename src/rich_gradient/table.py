@@ -244,26 +244,3 @@ class Table(Gradient):
                 ``style="dim", end_section=True``.
         """
         self._table.add_row(*args, **kwargs)
-
-
-def demo() -> None:
-    """Render a small gradient table demo to the terminal."""
-    console = Console(width=80)
-    table = Table(
-        "Service",
-        "Status",
-        "Latency",
-        title="Gradient Table",
-        colors=["#38bdf8", "#a855f7", "#f97316"],
-        show_lines=True,
-        highlight_words={"ok": "bold #0f0", "degraded": "bold yellow"},
-        highlight_regex={r"\d+ ms": "bold #0ff"},
-    )
-    table.add_row("api", "ok", "42 ms")
-    table.add_row("worker", "degraded", "180 ms")
-    table.add_row("database", "ok", "19 ms")
-    console.print(table)
-
-
-if __name__ == "__main__":
-    demo()

@@ -68,4 +68,4 @@ Like every `Gradient`-based wrapper, `Pretty` accepts:
 - `highlight_words` / `highlight_regex`: extra styles applied after the gradient pass.
 - `console`: a specific Rich `Console` to render with.
 
-For the full signature see the [Pretty reference](pretty_ref.md).
+For the full signature see the [Pretty reference](reference/pretty.md).

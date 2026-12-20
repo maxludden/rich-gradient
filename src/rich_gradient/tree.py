@@ -170,29 +170,3 @@ class Tree(Gradient):
             expanded=expanded,
             highlight=highlight,
         )
-
-
-def demo() -> None:
-    """Render a small gradient tree demo to the terminal."""
-    console = Console(width=80)
-    tree = Tree(
-        "rich-gradient",
-        colors=["#22d3ee", "#a78bfa", "#f472b6"],
-        guide_style="dim",
-        highlight_words={
-            "docs": "bold cyan",
-            "tests": "bold magenta",
-            "src": "bold yellow",
-        },
-    )
-    src = tree.add("src")
-    src.add("rich_gradient")
-    docs = tree.add("docs")
-    docs.add("gradient.md")
-    tests = tree.add("tests")
-    tests.add("test_custom_renderables.py")
-    console.print(tree)
-
-
-if __name__ == "__main__":
-    demo()

@@ -35,7 +35,7 @@ console.print(
 
 ![Gradient panel](img/gradient-panel.svg)
 
-The full example lives in `examples/gradient_showcase.py`.
+The full example lives in `examples/gradient.py`.
 
 ## Working with different renderables
 

@@ -57,4 +57,4 @@ Like every `Gradient`-based wrapper, `Columns` accepts:
 - `highlight_words` / `highlight_regex`: extra styles applied after the gradient pass.
 - `console`: a specific Rich `Console` to render with.
 
-For the full signature see the [Columns reference](columns_ref.md).
+For the full signature see the [Columns reference](reference/columns.md).

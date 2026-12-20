@@ -70,7 +70,7 @@ with animated:
 Runnable example:
 
 ```bash
-uv run python examples/animated_text_demo.py
+uv run python examples/animation.py
 ```
 
 ## `AnimatedPanel`

@@ -1,13 +1,13 @@
-"""Example usage of rich-gradient to print "Hello World!" with a gradient."""
+"""Print "Hello World!" with a random gradient, beside the code that does it."""
 
+from __future__ import annotations
+
+from _common import save_svg
 from rich.console import Console, Group
 from rich.syntax import Syntax
 
-from rich_gradient import Text
-from rich_gradient.theme import GRADIENT_TERMINAL_THEME, GradientTheme
+from rich_gradient import GradientTheme, Text
 
-console = Console(record=True, width=64, theme=GradientTheme())
-console.line()
 CODE = """>>> from rich.console import Console
 >>> from rich_gradient import Text
 
@@ -15,18 +15,21 @@ CODE = """>>> from rich.console import Console
 >>> console.print(Text("[i]Hello[/i] [b u]World[/b u]!"))
 
 """
-syntax = Syntax(
-    CODE,
-    "python",
-    background_color="#000",
-)
-console.print(
-    Group(
-        syntax,
-        Text("[i]Hello[/i] [b u]World[/b u]!"),
+
+
+def main() -> None:
+    """Print the snippet and its output, then save them."""
+    console = Console(record=True, width=64, theme=GradientTheme())
+    console.line()
+    console.print(
+        Group(
+            Syntax(CODE, "python", background_color="#000"),
+            Text("[i]Hello[/i] [b u]World[/b u]!"),
+        )
     )
-)
-console.line()
-console.save_svg(
-    "docs/img/hello_world.svg", title="rich-gradient", theme=GRADIENT_TERMINAL_THEME
-)
+    console.line()
+    save_svg(console, "hello_world.svg")
+
+
+if __name__ == "__main__":
+    main()

@@ -17,7 +17,6 @@ from rich.text import TextType
 from rich_gradient._highlight import HighlightRegexType, HighlightWordsType
 from rich_gradient.gradient import ColorType, Gradient
 from rich_gradient.text import Text
-from rich_gradient.theme import GRADIENT_TERMINAL_THEME
 
 # Meta key that tags the border's style while a ``border_only`` panel renders,
 # so the gradient can tell border cells (including the title and subtitle,
@@ -437,36 +436,3 @@ class Panel(Gradient):
         if self.border_only:
             return _merge_border_only(original, gradient_style, super()._merge_styles)
         return super()._merge_styles(original, gradient_style)
-
-
-if __name__ == "__main__":
-    console = Console(record=True, width=64)
-    console.line()
-    console.print(
-        Panel(
-            """This is a rich_gradient.panel.Panel with highlighting.
-
-The panel's title is bolded, centered, and matches
-the gradient by default.
-
-The words `rich_gradient.panel.Panel` is styled
-`bold white` and `Panel` is highlighted in `bold cyan`.
-
-The subtitle is simply right-aligned by default :arrow_down:""",
-            title="Title",
-            subtitle="Subtitle",
-            expand=True,
-            padding=(1, 2),
-            highlight_words={
-                "rich_gradient.panel.Panel": "bold white",
-                "Panel": "bold cyan",
-            },
-        ),
-        justify="center",
-    )
-    console.line()
-    console.save_svg(
-        "docs/img/panel_example.svg",
-        title="rich-gradient",
-        theme=GRADIENT_TERMINAL_THEME,
-    )

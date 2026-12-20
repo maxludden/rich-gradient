@@ -72,4 +72,4 @@ Like every `Gradient`-based wrapper, `Table` accepts:
 - `highlight_words` / `highlight_regex`: extra styles applied after the gradient pass.
 - `console`: a specific Rich `Console` to render with.
 
-For the full signature see the [Table reference](table_ref.md). The example script lives in `examples/renderables_showcase.py`.
+For the full signature see the [Table reference](reference/table.md). The example script lives in `examples/renderables.py`.
