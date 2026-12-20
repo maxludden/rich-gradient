@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+
+- The `Spectrum` preview table (what `console.print(Spectrum())` shows) labels its columns Sample, Name, Hex, and RGB. The second and fourth headers used to read "Color" and "Name" while those columns showed each color's name and RGB value.
+
 ## v0.4.6 - 2026-12-20 | <span style="color: rgb(215, 255, 100)">Leaner package, tidier docs</span>
 
 Rendering is unchanged. This release removes the demo code from the library, tightens its type hints, and reorganizes the docs and examples.
