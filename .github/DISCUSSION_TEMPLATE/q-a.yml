@@ -9,4 +9,4 @@ body:
     id: versions
     attributes:
       label: rich-gradient / Rich / Python versions
-      placeholder: "rich-gradient 0.4.5, rich 14.x, Python 3.12"
+      placeholder: "rich-gradient 0.4.5, rich 15.x, Python 3.12"
