@@ -15,7 +15,7 @@ highlight matches are recomputed instead of cached.
 
 ## `AnimatedGradient`
 
-![Animated gradient](img/animated_gradient.gif)
+<video src="img/animated-gradient.mp4" autoplay loop muted playsinline controls aria-label="Animated gradient" style="max-width: 100%;"></video>
 
 ```python
 from rich.console import Console
@@ -75,7 +75,7 @@ uv run python examples/animation.py
 
 ## `AnimatedPanel`
 
-![Animated panel](img/animated_panel.gif)
+<video src="img/animated-panel.mp4" autoplay loop muted playsinline controls aria-label="Animated panel" style="max-width: 100%;"></video>
 
 `AnimatedPanel` wraps the static [`Panel`](panel.md) helper, so it inherits title and subtitle highlighting alongside the animation controls above.
 
