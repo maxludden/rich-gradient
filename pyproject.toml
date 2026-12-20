@@ -49,6 +49,10 @@ exclude-newer-package = { zensical-gradient-theme = false }
 [tool.hatch.build.targets.wheel]
 packages = ["src/rich_gradient"]
 
+[tool.hatch.build.targets.sdist]
+# The docs images (18 MB of GIFs) are only needed by the website.
+exclude = ["docs/img"]
+
 [tool.hatch.version]
 path = "src/rich_gradient/__init__.py"
 
