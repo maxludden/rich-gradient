@@ -315,10 +315,11 @@ class Spectrum:
             return Text.assemble(*pieces)
 
         table = RichTable(title=rainbow_title("Spectrum Colors"))
+        # Header order must match the row order in ``add_row`` below.
         table.add_column(rainbow_title("Sample"), justify="center")
-        table.add_column(rainbow_title("Color"), style="bold")
-        table.add_column(rainbow_title("Hex"), style="bold")
         table.add_column(rainbow_title("Name"), style="bold")
+        table.add_column(rainbow_title("Hex"), style="bold")
+        table.add_column(rainbow_title("RGB"), style="bold")
 
         for color, name in zip(self.colors, self.names):
             hex_code = color.get_truecolor().hex

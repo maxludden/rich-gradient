@@ -95,3 +95,21 @@ def test_spectrum_accepts_css_and_short_hex_palette_values(
     monkeypatch.setattr(spectrum_module, "COLOR_STOPS", palette)
     spectrum = spectrum_module.Spectrum(hues=2, seed=1)
     assert len(spectrum.colors) == 2
+
+
+def test_preview_table_headers_match_columns() -> None:
+    """Each preview-table header names what its column actually shows."""
+    spectrum = Spectrum(hues=3, seed=1)
+    table = spectrum.__rich__()
+    headers = [str(column.header) for column in table.columns]
+    assert headers == ["Sample", "Name", "Hex", "RGB"]
+
+    cells = {
+        str(column.header): [str(cell) for cell in column.cells]
+        for column in table.columns
+    }
+    truecolor = spectrum.colors[0].get_truecolor()
+    assert cells["Name"][0] == spectrum.names[0].capitalize()
+    assert cells["Hex"][0].strip() == truecolor.hex.upper()
+    assert cells["RGB"][0].startswith("rgb(")
+    assert str(truecolor.red) in cells["RGB"][0]
