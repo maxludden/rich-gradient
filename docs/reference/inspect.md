@@ -1,6 +1,6 @@
 # Inspect Reference
 
-See the [Inspect guide](inspect.md) for usage examples.
+See the [Inspect guide](../inspect.md) for usage examples.
 
 ::: rich_gradient.inspect.Inspect
 

@@ -34,4 +34,4 @@ handled consistently.
 
 Rules support `title` and `title_style`, and the rule's placement is controlled by `align`. Styles can reference any color supported by `rich.color.Color`, including CSS names and hex codes provided by `rich-color-ext`. Pass `bg_colors` to paint the rule background.
 
-The example script that generates the gallery is saved as `examples/rule_gallery.py`.
+The example script that generates the gallery is saved as `examples/rule.py`.

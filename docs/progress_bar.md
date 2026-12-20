@@ -69,4 +69,4 @@ with Progress(
 - The half-cell character at the fill boundary keeps the track color.
 - On terminals without color blending (no color, or a 16-color legacy console), the pulse is Rich's plain two-tone pulse.
 
-For the full signature see the [ProgressBar reference](progress_bar_ref.md).
+For the full signature see the [ProgressBar reference](reference/progress_bar.md).

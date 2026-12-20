@@ -84,7 +84,7 @@ console.print(
 )
 ```
 
-The example above is bundled in `examples/text_quickstart.py` and renders:
+The example above is bundled in `examples/text.py` and renders:
 
 <a href="#" class="copy-install" data-copy="uv add rich-gradient" title="Click to copy: <code>uv add rich-gradient</code>" aria-label="Copy install command">
     <img src="img/text-quickstart.svg" alt="Text quickstart">
@@ -111,7 +111,7 @@ This package is the renderable library. The command-line interface now lives in
 depends on this package and exposes terminal commands for quick experiments and
 asset generation.
 
-Prefer API-level details? See the [reference section](animated_gradient_ref.md) generated with `mkdocstrings`.
+Prefer API-level details? See the [reference section](reference/animated_gradient.md) generated with `mkdocstrings`.
 
 <div align="center">
   <a href="https://github.com/maxludden/maxludden" style="text-decoration:none; color:inherit;">

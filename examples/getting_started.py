@@ -16,7 +16,7 @@ def main() -> None:
         Gradient(
             Text(
                 "rich-gradient is a package that extends the great rich library with \
-    gradient text, panels, rules, and spectrum utilities.",
+gradient text, panels, rules, and spectrum utilities.",
                 justify="center",
             ),
             highlight_words={"rich-gradient": "bold #ddd", "rich": "bold #ddd"},

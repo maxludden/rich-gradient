@@ -8,7 +8,7 @@ highlight rules.
 
 ## Table
 
-_Full guide: [Table](table.md) · [reference](table_ref.md)._
+_Full guide: [Table](table.md) · [reference](reference/table.md)._
 
 `Table` wraps `rich.table.Table` and forwards `add_column()` and `add_row()`.
 
@@ -34,7 +34,7 @@ console.print(table)
 
 ## Tree
 
-_Full guide: [Tree](tree.md) · [reference](tree_ref.md)._
+_Full guide: [Tree](tree.md) · [reference](reference/tree.md)._
 
 `Tree` wraps `rich.tree.Tree` and forwards `add()` for nested branches.
 
@@ -51,7 +51,7 @@ tree.add("docs").add("gradient.md")
 
 ## Columns
 
-_Full guide: [Columns](columns.md) · [reference](columns_ref.md)._
+_Full guide: [Columns](columns.md) · [reference](reference/columns.md)._
 
 `Columns` wraps `rich.columns.Columns` for multi-column lists of renderables.
 
@@ -70,7 +70,7 @@ columns = Columns(
 
 ## Pretty
 
-_Full guide: [Pretty](pretty.md) · [reference](pretty_ref.md)._
+_Full guide: [Pretty](pretty.md) · [reference](reference/pretty.md)._
 
 `Pretty` wraps `rich.pretty.Pretty` for structured Python objects.
 
@@ -89,7 +89,7 @@ Pretty(
 
 ## Syntax
 
-_Full guide: [Syntax](syntax.md) · [reference](syntax_ref.md)._
+_Full guide: [Syntax](syntax.md) · [reference](reference/syntax.md)._
 
 `Syntax` wraps `rich.syntax.Syntax` for syntax-highlighted code.
 
