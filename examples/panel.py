@@ -46,6 +46,8 @@ def border_only_example() -> None:
             title="border_only=True",
             border_only=True,
             expand=False,
+            padding=(1, 2),
+            highlight_regex={"border_only": "b i #ffd", "True": "b u #0f0"},
         )
     )
     save_svg(console, "panel-border-only.svg")

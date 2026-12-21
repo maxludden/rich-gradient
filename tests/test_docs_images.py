@@ -119,3 +119,24 @@ def test_no_unused_images() -> None:
     used = set(PINNED) | _linked_images() | _theme_images() | _example_outputs()
     unused = [name for name in _image_files() if name not in used]
     assert not unused, f"unused images in docs/img: {unused}"
+
+
+#: Folders whose images are frozen; no script rewrites them.
+FROZEN_DIRS: tuple[str, ...] = ("v0.3.3/", "v0.3.4/")
+
+
+@pytest.mark.parametrize(
+    "name",
+    [n for n in _image_files() if n.endswith(".svg") and not n.startswith(FROZEN_DIRS)]
+    or ["<none>"],
+)
+def test_svg_declares_utf8(name: str) -> None:
+    """Every generated SVG must declare UTF-8 so Quick Look reads it correctly.
+
+    Without the declaration macOS Quick Look decodes the file as Latin-1 and
+    box-drawing characters render as mojibake. Frozen folders are skipped.
+    """
+    if name == "<none>":
+        pytest.skip("no SVGs in docs/img")
+    head = (IMG / name).read_bytes()[:80]
+    assert head.startswith(b'<?xml version="1.0" encoding="UTF-8"?>'), name

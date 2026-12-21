@@ -13,7 +13,6 @@ CODE = """>>> from rich.console import Console
 
 >>> console = Console()
 >>> console.print(Text("[i]Hello[/i] [b u]World[/b u]!"))
-
 """
 
 
@@ -23,8 +22,8 @@ def main() -> None:
     console.line()
     console.print(
         Group(
-            Syntax(CODE, "python", background_color="#000"),
-            Text("[i]Hello[/i] [b u]World[/b u]!"),
+            Syntax(CODE, "python", background_color="#000", padding=(1, 2)),
+            Text("\t[i]Hello[/i] [b u]World[/b u]!"),
         )
     )
     console.line()
