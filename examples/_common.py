@@ -32,7 +32,16 @@ def _is_blank_style(style: Style | None) -> bool:
     """
     if style is None:
         return True
-    return not (style.bgcolor or style.reverse or style.underline or style.strike)
+    # An explicit "default" background paints nothing, so only a real color counts.
+    painted_bg = style.bgcolor is not None and not style.bgcolor.is_default
+    return not (
+        painted_bg
+        or style.reverse
+        or style.underline
+        or style.underline2
+        or style.overline
+        or style.strike
+    )
 
 
 def _leading_blank(line: list[Segment]) -> int:

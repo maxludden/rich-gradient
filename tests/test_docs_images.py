@@ -124,19 +124,34 @@ def test_no_unused_images() -> None:
 #: Folders whose images are frozen; no script rewrites them.
 FROZEN_DIRS: tuple[str, ...] = ("v0.3.3/", "v0.3.4/")
 
+#: Comment Rich writes into every SVG it exports; hand-made images lack it.
+_RICH_MARKER = b"Generated with Rich"
 
-@pytest.mark.parametrize(
-    "name",
-    [n for n in _image_files() if n.endswith(".svg") and not n.startswith(FROZEN_DIRS)]
-    or ["<none>"],
-)
+
+def _generated_svgs() -> list[str]:
+    """Return the Rich-exported SVGs that example scripts still write.
+
+    Returns:
+        Paths relative to ``docs/img``, leaving out frozen folders and
+        hand-made SVGs such as badges.
+    """
+    return [
+        name
+        for name in _image_files()
+        if name.endswith(".svg")
+        and not name.startswith(FROZEN_DIRS)
+        and _RICH_MARKER in (IMG / name).read_bytes()
+    ]
+
+
+@pytest.mark.parametrize("name", _generated_svgs() or ["<none>"])
 def test_svg_declares_utf8(name: str) -> None:
     """Every generated SVG must declare UTF-8 so Quick Look reads it correctly.
 
     Without the declaration macOS Quick Look decodes the file as Latin-1 and
-    box-drawing characters render as mojibake. Frozen folders are skipped.
+    box-drawing characters render as mojibake.
     """
     if name == "<none>":
-        pytest.skip("no SVGs in docs/img")
+        pytest.skip("no generated SVGs in docs/img")
     head = (IMG / name).read_bytes()[:80]
     assert head.startswith(b'<?xml version="1.0" encoding="UTF-8"?>'), name
